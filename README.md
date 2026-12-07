@@ -1,4 +1,4 @@
-# Hold That Thought
+# Hold Your Thought
 
 A quiz about the stories we tell about the people we love. Same moment, four stories, one of them is a question.
 

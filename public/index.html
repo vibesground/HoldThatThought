@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hold That Thought</title>
-<meta name="description" content="Same moment, four stories. One of them is a question. A quiz about the stories we tell about the people we love.">
-<meta property="og:title" content="Hold That Thought">
-<meta property="og:description" content="Same moment, four stories. One of them is a question.">
+<title>Hold Your Thought</title>
+<meta name="description" content="Same moment, four reactions. A quiz about the stories we tell about the people we love, and what happens when we hold the thought.">
+<meta property="og:title" content="Hold Your Thought">
+<meta property="og:description" content="Same moment, four reactions. Hold your thought.">
 <style>
   :root {
     --yellow: #ffe94d;
@@ -102,7 +102,7 @@
   .revealed .opt .label { display: inline-block; border: 2px solid var(--ink); border-radius: 6px; padding: 1px 7px; background: var(--paper); }
   .revealed .opt { opacity: .62; box-shadow: 2px 2px 0 var(--ink); }
   .revealed .opt.picked { opacity: 1; background: var(--mint); box-shadow: 4px 4px 0 var(--ink); }
-  .revealed .opt.curious:not(.picked) { opacity: 1; background: #e9fff5; }
+  .revealed .opt.open:not(.picked) { opacity: 1; background: #e9fff5; }
   .honest { margin-top: 20px; background: var(--yellow); border: 3px solid var(--ink); border-radius: 14px; padding: 14px 16px; animation: pop .25s ease; }
   .honest b { text-transform: uppercase; font-size: .78rem; letter-spacing: .07em; display: block; margin-bottom: 4px; }
   .next { margin-top: 18px; text-align: right; }
@@ -120,25 +120,25 @@
   .mirror h2 { font-size: clamp(1.7rem, 7vw, 2.4rem); line-height: 1.02; margin: 10px 0 8px; }
   .mirror p { margin: 0; font-weight: 600; }
   .tally { display: grid; gap: 8px; margin: 0 0 18px; }
-  .row { display: grid; grid-template-columns: 150px 1fr 28px; align-items: center; gap: 8px; font-size: .85rem; font-weight: 800; }
+  .row { display: grid; grid-template-columns: 170px 1fr 28px; align-items: center; gap: 8px; font-size: .85rem; font-weight: 800; }
   .row .track { height: 16px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; overflow: hidden; }
   .row .track i { display: block; height: 100%; background: var(--pink); border-right: 2px solid var(--ink); }
-  .row.curious .track i { background: var(--mint); }
+  .row.open .track i { background: var(--mint); }
   .note { border: 3px dashed var(--ink); border-radius: 14px; padding: 12px 14px; font-size: .95rem; margin-bottom: 18px; background: #fff; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; }
   .hidden { display: none; }
   :focus-visible { outline: 4px solid var(--pink); outline-offset: 3px; }
-  @media (max-width: 480px) { .row { grid-template-columns: 112px 1fr 24px; } }
+  @media (max-width: 480px) { .row { grid-template-columns: 124px 1fr 24px; } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
 <main>
-  <span class="logo">hold that thought</span>
+  <span class="logo">hold your thought</span>
 
   <section id="intro" class="card">
-    <h1 class="hero">Same moment.<br>Four stories.<br>One of them is a <mark>question</mark>.</h1>
-    <p class="sub">A cancelled plan. A one-word reply. A gift that missed. You'll get 25 small moments and four ways to read each. No right answers, no score, just a mirror at the end.</p>
+    <h1 class="hero">Same moment.<br>Four reactions.<br>Hold your <mark>thought</mark>.</h1>
+    <p class="sub">A cancelled plan. A one-word reply. A gift that missed. You'll get 25 small moments and four ways to react to each: turn it on yourself, turn it on them, or leave room for what you don't know. No right answers, just a mirror at the end.</p>
     <button class="btn" id="start">Okay, show me</button>
     <p class="fine">Takes about five minutes. Your answers stay on your device.</p>
   </section>
@@ -170,193 +170,202 @@
 </main>
 
 <script>
-// type: s = the story you tell yourself, g = a generous guess, o = another real possibility, q = the question
+// m = turn it on myself, t = turn it on them, w = hold it open by wondering, c = hold it open and check in
 const SCENARIOS = [
   { q: `What's the best way to have more sex with your partner when you don't feel like you're getting enough?`,
     o: [
-      ['s', `Throw an hours-long, one-sided tantrum, keeping them up at night by telling them how not great they are for making you feel not great.`],
-      ['q', `Have a conversation where you express your feelings, and ask what could be the issue.`],
-      ['q', `Actually listen when your partner shares why they feel disconnected.`],
-      ['s', `Make it about you and your lack of desirability.`] ],
+      ['t', `Throw an hours-long, one-sided tantrum, keeping them up at night by telling them how not great they are for making you feel not great.`],
+      ['c', `Have a conversation where you express your feelings, and ask what could be the issue.`],
+      ['w', `Actually listen when your partner shares why they feel disconnected.`],
+      ['m', `Make it about you and your lack of desirability.`] ],
     h: `Wanting more is allowed, and so is saying it. What changes things is whether your partner feels invited into the conversation or put on trial.` },
   { q: `When your partner asks for alone time in a respectful and proper manner, do you:`,
     o: [
-      ['s', `Throw an hours-long, one-sided tantrum, keeping them up at night by telling them how not great they are for making you feel not great.`],
-      ['q', `Ask if it's okay to share the same space while they do their thing and you do yours.`],
-      ['s', `Make it about you and your lack of desirability.`] ],
+      ['t', `Throw an hours-long, one-sided tantrum, keeping them up at night by telling them how not great they are for making you feel not great.`],
+      ['c', `Ask if it's okay to share the same space while they do their thing and you do yours.`],
+      ['w', `Take it as a request for space, not for distance, and let them recharge.`],
+      ['m', `Make it about you and your lack of desirability.`] ],
     h: `Needing alone time is usually about their battery, not your worth. Asking to share the room quietly is a way to stay close without asking them to perform.` },
   { q: `When your partner wants to give you a unique endearment, instead of the generic baby or babe, because they want to cultivate a unique language between the two of you, do you:`,
     o: [
-      ['g', `Find it endearing and special, and appreciate the gesture.`],
-      ['s', `Get upset because you don't get the meaning and intention behind it.`],
-      ['s', `Think your partner is just a weirdo.`] ],
+      ['w', `Find it endearing and special, and appreciate the gesture.`],
+      ['m', `Get upset because you don't get the meaning and intention behind it.`],
+      ['t', `Think your partner is just a weirdo.`],
+      ['c', `Ask what it means to them, and how they came up with it.`] ],
     h: `A private nickname is someone trying to build a language with you. Not getting the meaning yet is a reason to ask what it means to them, not a reason to pull away.` },
   { q: `When your partner says something that touches you, or feels bittersweet, do you:`,
     o: [
-      ['s', `Think the relationship is always a bit sad.`],
-      ['g', `Appreciate and understand the full picture of being human, and human emotions.`] ],
+      ['m', `Wonder if I'm the reason it's always a bit sad.`],
+      ['t', `Think they're being dramatic, or fishing for a reaction.`],
+      ['w', `Appreciate and understand the full picture of being human, and human emotions.`],
+      ['c', `Ask: "What was coming up for you just now?"`] ],
     h: `Bittersweet isn't a flaw in love. Most things that matter to us come with a little ache attached.` },
   { q: `When your partner is moved to tears telling you how much they loved you, or how they feel, do you:`,
     o: [
-      ['s', `Think the relationship is always a bit sad.`],
-      ['g', `Appreciate and understand the full picture of being human, and human emotions.`] ],
+      ['m', `Feel guilty, as if their tears are a bill I owe.`],
+      ['t', `Get uncomfortable and think they're being too much.`],
+      ['w', `Appreciate and understand the full picture of being human, and human emotions.`],
+      ['c', `Ask: "Do you want me to say something, or just stay here with you?"`] ],
     h: `Tears in the middle of something tender are usually two feelings at once. You don't have to fix it, and you don't have to flinch.` },
+
   { q: `You're telling them about your terrible meeting. They scroll through their phone and say "mm" every few minutes. What are they doing?`,
     o: [
-      ['s', `Auditioning for the role of partner who doesn't care. Strong performance.`],
-      ['g', `Some people can only listen when their thumb is moving. They'll repeat it back to me word for word.`],
-      ['o', `They're at five per cent battery after a brutal day, and the scrolling is holding their eyes open.`],
-      ['q', `I ask: "Do you want the whole story now, or after you've landed?"`] ],
+      ['t', `Auditioning for the role of partner who doesn't care. Strong performance.`],
+      ['m', `I'm boring. Even my bad day couldn't beat a feed.`],
+      ['w', `Some people can only listen when their thumb is moving. They'll repeat it back to me word for word.`],
+      ['c', `I ask: "Do you want the whole story now, or after you've landed?"`] ],
     h: `Scrolling can mean "I'm not here" or "my brain only holds still when something moves." You find out by asking what they think of the story, kindly, and not by deciding.` },
   { q: `Three months in, they haven't introduced you to their friends or family. What's the reason?`,
     o: [
-      ['s', `I'm the secret. I'm the side quest.`],
-      ['g', `Their friends are a lot, and they want me to survive the first meeting.`],
-      ['o', `They keep everything private by default, including their own breakfast.`],
-      ['q', `I say: "I'd love to meet your people when you're ready. What's the worry, or the plan?"`] ],
+      ['t', `I'm the secret. I'm the side quest.`],
+      ['m', `I'm not someone you'd want to show off.`],
+      ['w', `Their friends are a lot, and they want me to survive the first meeting.`],
+      ['c', `I say: "I'd love to meet your people when you're ready. What's the worry, or the plan?"`] ],
     h: `"Not ready" and "not proud of you" feel identical until somebody asks.` },
   { q: `You hoped for flowers for your birthday. They give you a phone charger with a long cable and a car window scraper. How do you read that?`,
     o: [
-      ['s', `After everything we've been through: a scraper.`],
-      ['g', `They noticed my charger was frayed and never want me stranded. This is a flower with a warranty.`],
-      ['o', `They panicked about what counts as romantic and bought something that works.`],
-      ['q', `I say: "I love that you noticed. Next time, flowers too, and here's why they matter to me."`] ],
+      ['t', `After everything we've been through: a scraper.`],
+      ['m', `I'm the high-maintenance one for even wanting flowers.`],
+      ['w', `They noticed my charger was frayed and never want me stranded. This is a flower with a warranty.`],
+      ['c', `I say: "I love that you noticed. Next time, flowers too, and here's why they matter to me."`] ],
     h: `Some people love by removing your annoyances. Tell them the other dialect you'd like, and they'll usually learn it.` },
   { q: `They forget a date that matters to you, like the anniversary of your first kiss. What does it mean?`,
     o: [
-      ['s', `Nothing matters and I mean nothing to them.`],
-      ['g', `They track how I feel, and the calendar has never been their thing.`],
-      ['o', `They remember it every day and just not on the right day.`],
-      ['q', `I say: "That date matters to me. Could you put a reminder in your phone?"`] ],
+      ['t', `They don't care. Not about the date, and not about me.`],
+      ['m', `I'm too sentimental. Normal people don't track first kisses.`],
+      ['w', `They track how I feel, and the calendar has never been their thing.`],
+      ['c', `I say: "That date matters to me. Could you put a reminder in your phone?"`] ],
     h: `A forgotten date tells you about their calendar until you tell them it matters. After that it tells you what they do with the information.` },
   { q: `You had a great first date. They said so. Then two days of silence. What's going on?`,
     o: [
-      ['s', `Ghosted after being charming. Classic.`],
-      ['g', `They need a day to process feeling good, and it freaked them out a bit.`],
-      ['o', `Their work week ate them alive.`],
-      ['q', `I send something light: "I had a great time. Text me when you surface."`] ],
+      ['t', `Ghosted after being charming. Classic.`],
+      ['m', `I said something weird and I've ruined it.`],
+      ['w', `They need a day to process feeling good, and it freaked them out a bit.`],
+      ['c', `I send something light: "I had a great time. Text me when you surface."`] ],
     h: `Silence after a good date has more causes than the one you picked. Most of them have nothing to do with you.` },
   { q: `They re-load the dishwasher after you've loaded it. What does that mean?`,
     o: [
-      ['s', `Control freak. I'm being supervised in my own kitchen.`],
-      ['g', `Chaos makes them anxious, and the dishwasher is where it lands.`],
-      ['o', `They have a system I've never seen, and nobody told me.`],
-      ['q', `I ask: "Which part bugs you most? Show me how you like it."`] ],
+      ['t', `Control freak. I'm being supervised in my own kitchen.`],
+      ['m', `I can't even load a dishwasher right. I'm the problem in this house.`],
+      ['w', `They have a system I've never seen, and nobody told me.`],
+      ['c', `I ask: "Which part bugs you most? Show me how you like it."`] ],
     h: `Most household fights are two systems that never met. "Who's right about the cutlery" has no answer, but "what does it mean to you" does.` },
   { q: `They say "I'm fine." Their face says municipal flood warning. What do you do?`,
     o: [
-      ['s', `Believe them literally and go make pasta.`],
-      ['g', `Read it as "please ask me twice."`],
-      ['o', `Wait. They may not know yet what's wrong.`],
-      ['q', `I say: "You don't have to explain. Want company, or want space?"`] ],
+      ['t', `They're being passive-aggressive. If they have something to say, they can use their words.`],
+      ['m', `I did something wrong again, and I'm too scared to ask what.`],
+      ['w', `Wait. They may not know yet what's wrong.`],
+      ['c', `I say: "You don't have to explain. Want company, or want space?"`] ],
     h: `"I'm fine" is sometimes a request for time and sometimes a request for company. Ask which one.` },
   { q: `They insist on splitting every bill to the cent. What's behind it?`,
     o: [
-      ['s', `Cheapskate, with a calculator.`],
-      ['g', `Fairness is how they feel respected. They don't want debt or a power imbalance.`],
-      ['o', `They grew up with tight money and keeping accounts feels safe.`],
-      ['q', `I ask: "How do you like to handle money together?"`] ],
+      ['t', `Cheapskate, with a calculator.`],
+      ['m', `They think I'd take advantage, so they check everything.`],
+      ['w', `They grew up with tight money and keeping accounts feels safe.`],
+      ['c', `I ask: "How do you like to handle money together?"`] ],
     h: `The same receipt can mean fairness, fear, or a rule nobody said out loud.` },
   { q: `After four months, they ask to move in together. What's driving it?`,
     o: [
-      ['s', `Red flag. Too fast. Run.`],
-      ['g', `They've lived alone, they know what they want, and it's me.`],
-      ['o', `They're anxious about losing me, and a shared lease feels like a seatbelt.`],
-      ['q', `I say: "I like the idea. Tell me what moving in would mean to you."`] ],
+      ['t', `Red flag. Too fast. Run.`],
+      ['m', `They can't really mean me. They're lonely and I happened to be here.`],
+      ['w', `They're anxious about losing me, and a shared lease feels like a seatbelt.`],
+      ['c', `I say: "I like the idea. Tell me what moving in would mean to you."`] ],
     h: `A big step can run on several fuels at once. Ask what yours is made of.` },
+
   { q: `A friend cancels dinner 30 minutes before. It's the third time this year. What's happening?`,
     o: [
-      ['s', `I'm the understudy in their life, called on when nothing better opens up.`],
-      ['g', `Their social battery hit zero, and they hate cancelling more than I hate being cancelled.`],
-      ['o', `Something at home is quietly on fire and they haven't said it.`],
-      ['q', `I reply: "No stress. Is it the dinner or the whole week that's heavy?"`] ],
+      ['t', `They're flaky and they don't value my time.`],
+      ['m', `I'm the understudy in their life, called on when nothing better opens up.`],
+      ['w', `Their social battery hit zero, and they hate cancelling more than I hate being cancelled.`],
+      ['c', `I reply: "No stress. Is it the dinner or the whole week that's heavy?"`] ],
     h: `A cancellation can come from not caring, or from caring while running on empty. The text looks the same either way.` },
   { q: `You tell your friend you got the job. They reply "congrats!!" and nothing else. What does that mean?`,
     o: [
-      ['s', `Envy, dressed in two exclamation marks.`],
-      ['g', `They're typing in a taxi and will call tonight with all the feelings.`],
-      ['o', `Big news makes them shy, so they keep it short.`],
-      ['q', `I say: "Want to celebrate? I'm free Friday."`] ],
+      ['t', `Envy, dressed in two exclamation marks.`],
+      ['m', `I shouldn't have shared. I probably sounded like I was bragging.`],
+      ['w', `Big news makes them shy, so they keep it short.`],
+      ['c', `I say: "Want to celebrate? I'm free Friday."`] ],
     h: `Short replies can hide long feelings, in both directions.` },
   { q: `You've planned the last ten hangouts. What's the story?`,
     o: [
-      ['s', `I'm running a one-person friendship franchise.`],
-      ['g', `They assume I love planning, and I do, loudly.`],
-      ['o', `They're afraid of picking the wrong restaurant and being judged for it.`],
-      ['q', `I say: "Your turn to pick. I'll show up and be thrilled."`] ],
+      ['t', `I'm running a one-person friendship franchise, and they're freeloading.`],
+      ['m', `If I stopped planning, we'd disappear. I must be the one who needs this more.`],
+      ['w', `They assume I love planning, and I do, loudly.`],
+      ['c', `I say: "Your turn to pick. I'll show up and be thrilled."`] ],
     h: `A person who always organises looks like someone who doesn't need organising for.` },
   { q: `You see photos of a birthday dinner you weren't at. How do you take it?`,
     o: [
-      ['s', `Excluded. I'll start my own birthday dinner, with a smaller guest list and a longer grudge.`],
-      ['g', `The table sat eight, and someone had to be cut by a spreadsheet.`],
-      ['o', `They assumed I'd be busy, or it was too far, and nobody checked.`],
-      ['q', `I say: "Looked fun! Save me a seat next time."`] ],
+      ['t', `Excluded. I'll start my own birthday dinner, with a smaller guest list and a longer grudge.`],
+      ['m', `They left me out because of something about me they don't want at the table.`],
+      ['w', `They assumed I'd be busy, or it was too far, and nobody checked.`],
+      ['c', `I say: "Looked fun! Save me a seat next time."`] ],
     h: `"I wasn't invited" and "I wasn't thought of" are different sentences. Only one of them hurts for the reason you think.` },
   { q: `You invited a friend to your housewarming and said, "No pressure, come if you can." They didn't come. How do you feel?`,
     o: [
-      ['s', `Betrayed. After I gave them cheese.`],
-      ['g', `They took me at my word, which is annoying of them and also reasonable.`],
-      ['o', `I said "no pressure" and meant "please come, I'll cry."`],
-      ['q', `I tell them: "I said no pressure and secretly hoped you'd be there."`] ],
+      ['t', `Betrayed. After I gave them cheese.`],
+      ['m', `I said "no pressure" and meant "please come, I'll cry." That's on me.`],
+      ['w', `They took me at my word, which is annoying of them and also reasonable.`],
+      ['c', `I tell them: "I said no pressure and secretly hoped you'd be there."`] ],
     h: `The invitation said one thing and meant another, and the guest believed the invitation. Say the real one.` },
   { q: `A friend has a new baby or a new partner, and you hear from them once a month. What's changed?`,
     o: [
-      ['s', `I've been replaced by a family-sized love.`],
-      ['g', `Their hours now come in different shapes, and I'm still in them.`],
-      ['o', `They miss me and can't see where I'd fit.`],
-      ['q', `I say: "Can we do twenty-minute walks? Or I'll come to you."`] ],
+      ['t', `I've been replaced by a family-sized love.`],
+      ['m', `I'm too much to fit into their new life.`],
+      ['w', `Their hours now come in different shapes, and I'm still in them.`],
+      ['c', `I say: "Can we do twenty-minute walks? Or I'll come to you."`] ],
     h: `Friendships survive new shapes when somebody proposes one.` },
   { q: `You told a friend something private. They told their partner. How do you read it?`,
     o: [
-      ['s', `Treason, with a side of brunch.`],
-      ['g', `For them, telling their partner is the same as thinking out loud.`],
-      ['o', `I never said it was a secret, and they had no way of knowing.`],
-      ['q', `I say: "Next time, tell me if this stays between us, and I'll tell you if it does."`] ],
+      ['t', `Treason, with a side of brunch.`],
+      ['m', `I shouldn't have said anything. I always overshare.`],
+      ['w', `For them, telling their partner is the same as thinking out loud.`],
+      ['c', `I say: "Next time, tell me if this stays between us, and I'll tell you if it does."`] ],
     h: `Privacy rules live in individual heads, and no two copies match.` },
   { q: `You wanted to vent. Your friend answered with a five-step plan. What did that mean?`,
     o: [
-      ['s', `They think I'm incompetent and need a PowerPoint.`],
-      ['g', `They love me and can't bear to watch me hurt without fixing it.`],
-      ['o', `Feelings make them nervous, and solutions are what they can offer.`],
-      ['q', `I say: "Ten minutes of venting first, then I'd love your take."`] ],
+      ['t', `They never listen. Everything is a fix-it job to them.`],
+      ['m', `They think I'm incompetent and need a PowerPoint.`],
+      ['w', `They love me and can't bear to watch me hurt without fixing it.`],
+      ['c', `I say: "Ten minutes of venting first, then I'd love your take."`] ],
     h: `Say what you're asking for: listen, advise, or send memes.` },
   { q: `You cried on a friend's sofa for two hours. They've been quiet for three days. What's the reason?`,
     o: [
-      ['s', `I was too much, and they've filed me under "exhausting."`],
-      ['g', `Holding all that left them raw, and they need a few days to recover.`],
-      ['o', `They're afraid of saying the wrong thing, so they've said nothing.`],
-      ['q', `I send: "Thank you for holding me the other night. No reply needed. Walk on Saturday?"`] ],
+      ['t', `They can't handle real emotions. Some friend.`],
+      ['m', `I was too much, and they've filed me under "exhausting."`],
+      ['w', `Holding all that left them raw, and they need a few days to recover.`],
+      ['c', `I send: "Thank you for holding me the other night. No reply needed. Walk on Saturday?"`] ],
     h: `After a heavy night, the person who listened can feel as bruised as the person who talked.` },
   { q: `A friend says, "We should hang out soon!" Six months pass. What happened?`,
     o: [
-      ['s', `They never meant it. It was a polite noise.`],
-      ['g', `They meant it completely. "Soon" just never got a date.`],
-      ['o', `They're waiting for me to pick, and I'm waiting for them.`],
-      ['q', `I reply: "Yes! Thursday or Saturday?"`] ],
+      ['t', `They never meant it. It was a polite noise.`],
+      ['m', `I'm not worth the effort of an actual date.`],
+      ['w', `They meant it completely. "Soon" just never got a date.`],
+      ['c', `I reply: "Yes! Thursday or Saturday?"`] ],
     h: `"Soon" is a feeling and Thursday is a plan.` },
   { q: `A friend sends you reels instead of texting. What is it?`,
     o: [
-      ['s', `They can't be bothered to write me a sentence.`],
-      ['g', `Each reel means "I thought of you," which is the whole message.`],
-      ['o', `It's the lowest-pressure way for them to stay in touch.`],
-      ['q', `I send one back with "this made me think of you too."`] ],
+      ['t', `They can't be bothered to write me a sentence.`],
+      ['m', `I'm not worth a real message. A reel is what I get.`],
+      ['w', `Each reel means "I thought of you," which is the whole message.`],
+      ['c', `I send one back with "this made me think of you too."`] ],
     h: `Some people say "I love you" in a feed. Learn their dialect and you'll hear it everywhere.` }
 ];
 
 const LABELS = {
-  s: 'the story you tell yourself',
-  g: 'a generous guess',
-  o: 'another real possibility',
-  q: 'the question'
+  m: 'turn it on yourself',
+  t: 'turn it on them',
+  w: 'hold it open: wonder',
+  c: 'hold it open: check in'
 };
-const ROUND = SCENARIOS.length;
+const OPEN = { w: true, c: true };
+const ORDER = ['m', 't', 'w', 'c'];
 
 const MOODS = {
-  q: { face: '🪞', title: 'Professional Asker', line: `You reach for the question before the verdict. Annoyingly healthy. Keep doing it, even when your gut is loud.` },
-  s: { face: '🎬', title: 'Main Character, Unreliable Narrator', line: `Your brain writes a gripping script in five seconds flat. It's good writing. It's just not always the show that's airing.` },
-  g: { face: '🧸', title: 'Benefit-of-the-Doubt Bestie', line: `You hand out kind explanations like snacks. Lovely. A kind guess is still a guess, though, so you're allowed to check it too.` },
-  o: { face: '🌀', title: 'Plot Twist Generator', line: `For every moment you can see five other options. Great range. Now pick one and go find out if it's true.` },
-  mix: { face: '🎛️', title: 'Mixed Signals, Mixed Answers', line: `You don't have one move. Some days you narrate, some days you wonder, and some days you ask. That's most of us.` }
+  m: { face: '🫥', title: `It's Probably Me`, line: `You reach for "what did I do?" before anything else. That's a lot of weight to carry for other people's moods. Some of it was never yours.` },
+  t: { face: '⚖️', title: 'Case Closed', line: `You read the moment and reach a verdict fast. Sometimes you're right. Sometimes the verdict was five seconds and a long week.` },
+  w: { face: '🫧', title: 'Thought Holder', line: `You leave room for what you can't see. Rare and lovely. Just don't live in the waiting room: sometimes the answer is two sentences away.` },
+  c: { face: '🪞', title: 'Hold, Then Check', line: `You hold the thought, then go and find out. Annoyingly healthy. Keep doing it, even when your gut is loud.` },
+  mix: { face: '🎛️', title: 'Mixed Signals, Mixed Answers', line: `You don't have one move. Some days you blame yourself, some days them, and some days you hold the thought. That's most of us.` }
 };
 
 const $ = (id) => document.getElementById(id);
@@ -377,9 +386,9 @@ function show(id) {
 }
 
 function startRound() {
-  deck = shuffle(SCENARIOS).slice(0, ROUND);
+  deck = shuffle(SCENARIOS);
   idx = 0;
-  tally = { s: 0, g: 0, o: 0, q: 0 };
+  tally = { m: 0, t: 0, w: 0, c: 0 };
   show('quiz');
   renderQuestion();
 }
@@ -387,7 +396,7 @@ function startRound() {
 function renderQuestion() {
   const item = deck[idx];
   $('count').textContent = (idx + 1) + ' / ' + deck.length;
-  $('fill').style.width = ((idx) / deck.length * 100) + '%';
+  $('fill').style.width = (idx / deck.length * 100) + '%';
   $('question').textContent = item.q;
   $('reveal').classList.add('hidden');
   $('opts').classList.remove('revealed');
@@ -396,15 +405,14 @@ function renderQuestion() {
   shuffle(item.o).forEach(([type, text]) => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'opt' + (type === 'q' ? ' curious' : '');
+    b.className = 'opt' + (OPEN[type] ? ' open' : '');
     b.dataset.type = type;
     const label = document.createElement('span');
     label.className = 'label';
     label.textContent = LABELS[type];
     const body = document.createElement('span');
     body.textContent = text;
-    const br = document.createElement('br');
-    b.append(label, br, body);
+    b.append(label, document.createElement('br'), body);
     b.addEventListener('click', () => pick(b, type));
     box.appendChild(b);
   });
@@ -430,7 +438,7 @@ function next() {
 
 function showResult() {
   $('fill').style.width = '100%';
-  const entries = Object.entries(tally).sort((a, b) => b[1] - a[1]);
+  const entries = ORDER.map((k) => [k, tally[k]]).sort((a, b) => b[1] - a[1]);
   const mood = (entries[0][1] === entries[1][1]) ? MOODS.mix : MOODS[entries[0][0]];
   $('face').textContent = mood.face;
   $('mood').textContent = mood.title;
@@ -438,9 +446,9 @@ function showResult() {
 
   const t = $('tally');
   t.textContent = '';
-  ['s', 'g', 'o', 'q'].forEach((k) => {
+  ORDER.forEach((k) => {
     const row = document.createElement('div');
-    row.className = 'row' + (k === 'q' ? ' curious' : '');
+    row.className = 'row' + (OPEN[k] ? ' open' : '');
     const name = document.createElement('span');
     name.textContent = LABELS[k];
     const track = document.createElement('div');
@@ -454,8 +462,9 @@ function showResult() {
     t.appendChild(row);
   });
 
-  $('mirrornote').textContent = `No score here, and no right answer. Your first read is sometimes correct. The trick is that asking is how you find out which times.`;
-  window._shareText = `I got "${mood.title}" on Hold That Thought: same moment, four ways to read it. ${location.href}`;
+  const left = tally.w + tally.c;
+  $('mirrornote').textContent = `You left room for what you couldn't know ${left} of ${deck.length} times. There's no score and no right answer: sometimes your first read is correct. Holding the thought long enough to check is how you find out which times.`;
+  window._shareText = `I got "${mood.title}" on Hold Your Thought: same moment, four reactions. ${location.href}`;
   show('result');
 }
 
