@@ -138,13 +138,13 @@
 
   <section id="intro" class="card">
     <h1 class="hero">Same moment.<br>Four stories.<br>One of them is a <mark>question</mark>.</h1>
-    <p class="sub">A cancelled plan. A one-word reply. A gift that missed. You'll get 21 small moments and four ways to read each. No right answers, no score, just a mirror at the end.</p>
+    <p class="sub">A cancelled plan. A one-word reply. A gift that missed. You'll get 25 small moments and four ways to read each. No right answers, no score, just a mirror at the end.</p>
     <button class="btn" id="start">Okay, show me</button>
     <p class="fine">Takes about five minutes. Your answers stay on your device.</p>
   </section>
 
   <section id="quiz" class="card hidden" aria-live="polite">
-    <div class="progress"><span id="count">1 / 21</span><div class="bar"><i id="fill"></i></div></div>
+    <div class="progress"><span id="count">1 / 25</span><div class="bar"><i id="fill"></i></div></div>
     <span class="tag-what">what happened</span>
     <h2 class="q" id="question"></h2>
     <div class="opts" id="opts"></div>
@@ -172,6 +172,35 @@
 <script>
 // type: s = the story you tell yourself, g = a generous guess, o = another real possibility, q = the question
 const SCENARIOS = [
+  { q: `What's the best way to have more sex with your partner when you don't feel like you're getting enough?`,
+    o: [
+      ['s', `Throw an hours-long, one-sided tantrum, keeping them up at night by telling them how not great they are for making you feel not great.`],
+      ['q', `Have a conversation where you express your feelings, and ask what could be the issue.`],
+      ['q', `Actually listen when your partner shares why they feel disconnected.`],
+      ['s', `Make it about you and your lack of desirability.`] ],
+    h: `Wanting more is allowed, and so is saying it. What changes things is whether your partner feels invited into the conversation or put on trial.` },
+  { q: `When your partner asks for alone time in a respectful and proper manner, do you:`,
+    o: [
+      ['s', `Throw an hours-long, one-sided tantrum, keeping them up at night by telling them how not great they are for making you feel not great.`],
+      ['q', `Ask if it's okay to share the same space while they do their thing and you do yours.`],
+      ['s', `Make it about you and your lack of desirability.`] ],
+    h: `Needing alone time is usually about their battery, not your worth. Asking to share the room quietly is a way to stay close without asking them to perform.` },
+  { q: `When your partner wants to give you a unique endearment, instead of the generic baby or babe, because they want to cultivate a unique language between the two of you, do you:`,
+    o: [
+      ['g', `Find it endearing and special, and appreciate the gesture.`],
+      ['s', `Get upset because you don't get the meaning and intention behind it.`],
+      ['s', `Think your partner is just a weirdo.`] ],
+    h: `A private nickname is someone trying to build a language with you. Not getting the meaning yet is a reason to ask what it means to them, not a reason to pull away.` },
+  { q: `When your partner says something that touches you, or feels bittersweet, do you:`,
+    o: [
+      ['s', `Think the relationship is always a bit sad.`],
+      ['g', `Appreciate and understand the full picture of being human, and human emotions.`] ],
+    h: `Bittersweet isn't a flaw in love. Most things that matter to us come with a little ache attached.` },
+  { q: `When your partner is moved to tears telling you how much they loved you, or how they feel, do you:`,
+    o: [
+      ['s', `Think the relationship is always a bit sad.`],
+      ['g', `Appreciate and understand the full picture of being human, and human emotions.`] ],
+    h: `Tears in the middle of something tender are usually two feelings at once. You don't have to fix it, and you don't have to flinch.` },
   { q: `You're telling them about your terrible meeting. They scroll through their phone and say "mm" every few minutes. What are they doing?`,
     o: [
       ['s', `Auditioning for the role of partner who doesn't care. Strong performance.`],
@@ -228,13 +257,6 @@ const SCENARIOS = [
       ['o', `They grew up with tight money and keeping accounts feels safe.`],
       ['q', `I ask: "How do you like to handle money together?"`] ],
     h: `The same receipt can mean fairness, fear, or a rule nobody said out loud.` },
-  { q: `They talk warmly about their ex, and you hear it. What does it say?`,
-    o: [
-      ['s', `They're still in love with their ex. Pack a bag.`],
-      ['g', `They're secure enough to say good things about someone they left, which bodes well for what they'll say about me.`],
-      ['o', `They're running a jealousy test and I'm failing it.`],
-      ['q', `I ask: "What was good about them? What did you learn?"`] ],
-    h: `Someone who can't say one kind word about any ex is also a data point.` },
   { q: `After four months, they ask to move in together. What's driving it?`,
     o: [
       ['s', `Red flag. Too fast. Run.`],
