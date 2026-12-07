@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ask first</title>
+<meta name="description" content="Same moment, four stories. One of them is a question. A quiz about the stories we tell about the people we love.">
+<meta property="og:title" content="ask first">
+<meta property="og:description" content="Same moment, four stories. One of them is a question.">
+<style>
+  :root {
+    --yellow: #ffe94d;
+    --pink: #ff5fa2;
+    --lilac: #b69cff;
+    --mint: #5cf2b0;
+    --ink: #111;
+    --paper: #fffdf4;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--yellow);
+    background-image: radial-gradient(var(--ink) 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
+    color: var(--ink);
+    font-family: "Helvetica Neue", Arial, system-ui, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 20px 14px 60px;
+    line-height: 1.4;
+  }
+  main { width: 100%; max-width: 620px; }
+  .card {
+    background: var(--paper);
+    border: 3px solid var(--ink);
+    border-radius: 22px;
+    box-shadow: 7px 7px 0 var(--ink);
+    padding: 24px 22px;
+    margin-top: 14px;
+  }
+  h1, h2 { margin: 0; font-weight: 900; letter-spacing: -0.02em; }
+  .logo {
+    display: inline-block;
+    background: var(--pink);
+    border: 3px solid var(--ink);
+    border-radius: 999px;
+    padding: 4px 16px;
+    font-weight: 900;
+    font-size: 1.05rem;
+    box-shadow: 3px 3px 0 var(--ink);
+    transform: rotate(-2deg);
+  }
+  .hero { font-size: clamp(2.4rem, 9vw, 3.6rem); line-height: 0.98; margin: 14px 0 12px; }
+  .hero mark { background: var(--mint); padding: 0 8px; border-radius: 8px; border: 3px solid var(--ink); }
+  .sub { font-size: 1.1rem; margin: 0 0 22px; }
+  .btn {
+    font: inherit;
+    font-weight: 900;
+    font-size: 1.05rem;
+    background: var(--ink);
+    color: var(--paper);
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    padding: 12px 22px;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 var(--pink);
+    transition: transform .08s ease, box-shadow .08s ease;
+  }
+  .btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--pink); }
+  .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--pink); }
+  .btn.alt { background: var(--paper); color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+  .fine { font-size: .85rem; opacity: .8; margin-top: 18px; }
+  .progress { display: flex; align-items: center; gap: 10px; font-weight: 900; }
+  .bar { flex: 1; height: 16px; border: 3px solid var(--ink); border-radius: 999px; background: var(--paper); overflow: hidden; }
+  .bar > i { display: block; height: 100%; width: 0; background: var(--lilac); border-right: 3px solid var(--ink); transition: width .3s ease; }
+  .tag-what { display: inline-block; background: var(--lilac); border: 2px solid var(--ink); border-radius: 8px; padding: 2px 10px; font-weight: 900; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; margin: 16px 0 8px; }
+  .q { font-size: clamp(1.3rem, 5vw, 1.7rem); font-weight: 900; line-height: 1.2; margin: 0 0 18px; }
+  .opts { display: grid; gap: 12px; }
+  .opt {
+    font: inherit;
+    text-align: left;
+    background: #fff;
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    padding: 12px 14px;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: transform .08s ease, box-shadow .08s ease, background .15s ease;
+  }
+  .opt:hover:not(:disabled) { transform: translate(-1px, -1px) rotate(-.4deg); box-shadow: 5px 5px 0 var(--ink); background: #fff8d6; }
+  .opt:disabled { cursor: default; }
+  .opt .label {
+    display: none;
+    font-size: .72rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    margin-bottom: 4px;
+  }
+  .revealed .opt .label { display: inline-block; border: 2px solid var(--ink); border-radius: 6px; padding: 1px 7px; background: var(--paper); }
+  .revealed .opt { opacity: .62; box-shadow: 2px 2px 0 var(--ink); }
+  .revealed .opt.picked { opacity: 1; background: var(--mint); box-shadow: 4px 4px 0 var(--ink); }
+  .revealed .opt.curious:not(.picked) { opacity: 1; background: #e9fff5; }
+  .honest { margin-top: 20px; background: var(--yellow); border: 3px solid var(--ink); border-radius: 14px; padding: 14px 16px; animation: pop .25s ease; }
+  .honest b { text-transform: uppercase; font-size: .78rem; letter-spacing: .07em; display: block; margin-bottom: 4px; }
+  .next { margin-top: 18px; text-align: right; }
+  @keyframes pop { from { transform: scale(.97); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .mirror {
+    border: 4px solid var(--ink);
+    border-radius: 120px 120px 26px 26px;
+    background: linear-gradient(160deg, #f4fbff 0%, var(--lilac) 55%, #8fc6ff 100%);
+    box-shadow: 6px 6px 0 var(--ink), inset 0 0 0 6px rgba(255,255,255,.55);
+    padding: 34px 22px 24px;
+    text-align: center;
+    margin: 6px 0 20px;
+  }
+  .mirror .face { font-size: 3.4rem; line-height: 1; }
+  .mirror h2 { font-size: clamp(1.7rem, 7vw, 2.4rem); line-height: 1.02; margin: 10px 0 8px; }
+  .mirror p { margin: 0; font-weight: 600; }
+  .tally { display: grid; gap: 8px; margin: 0 0 18px; }
+  .row { display: grid; grid-template-columns: 150px 1fr 28px; align-items: center; gap: 8px; font-size: .85rem; font-weight: 800; }
+  .row .track { height: 16px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; overflow: hidden; }
+  .row .track i { display: block; height: 100%; background: var(--pink); border-right: 2px solid var(--ink); }
+  .row.curious .track i { background: var(--mint); }
+  .note { border: 3px dashed var(--ink); border-radius: 14px; padding: 12px 14px; font-size: .95rem; margin-bottom: 18px; background: #fff; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  footer { margin-top: 22px; font-size: .82rem; text-align: center; }
+  footer span { background: var(--paper); border: 2px solid var(--ink); border-radius: 10px; padding: 6px 10px; display: inline-block; }
+  .hidden { display: none; }
+  :focus-visible { outline: 4px solid var(--pink); outline-offset: 3px; }
+  @media (max-width: 480px) { .row { grid-template-columns: 112px 1fr 24px; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <span class="logo">ask first</span>
+
+  <section id="intro" class="card">
+    <h1 class="hero">Same moment.<br>Four stories.<br>One of them is a <mark>question</mark>.</h1>
+    <p class="sub">A cancelled plan. A one-word reply. A gift that missed. You'll get ten small moments and four ways to read each. No right answers, no score, just a mirror at the end.</p>
+    <button class="btn" id="start">Okay, show me</button>
+    <p class="fine">Takes about three minutes. Nothing you pick is saved or sent anywhere.</p>
+  </section>
+
+  <section id="quiz" class="card hidden" aria-live="polite">
+    <div class="progress"><span id="count">1 / 10</span><div class="bar"><i id="fill"></i></div></div>
+    <span class="tag-what">what happened</span>
+    <h2 class="q" id="question"></h2>
+    <div class="opts" id="opts"></div>
+    <div id="reveal" class="hidden">
+      <div class="honest"><b>The honest bit</b><span id="honest"></span></div>
+      <div class="next"><button class="btn" id="next">Next</button></div>
+    </div>
+  </section>
+
+  <section id="result" class="card hidden">
+    <div class="mirror">
+      <div class="face" id="face" aria-hidden="true"></div>
+      <h2 id="mood"></h2>
+      <p id="moodline"></p>
+    </div>
+    <div class="tally" id="tally"></div>
+    <div class="note" id="mirrornote"></div>
+    <div class="actions">
+      <button class="btn" id="again">Ten new moments</button>
+      <button class="btn alt" id="share">Copy my result</button>
+    </div>
+  </section>
+
+  <footer><span>If you're ever scared of someone you're with, this quiz isn't the tool. Please talk to someone you trust or a local helpline.</span></footer>
+</main>
+
+<script>
+// type: s = the story you tell yourself, g = a generous guess, o = another real possibility, q = the question
+const SCENARIOS = [
+  { q: `You're telling them about your terrible meeting. They scroll through their phone and say "mm" every few minutes. What are they doing?`,
+    o: [
+      ['s', `Auditioning for the role of partner who doesn't care. Strong performance.`],
+      ['g', `Some people can only listen when their thumb is moving. They'll repeat it back to me word for word.`],
+      ['o', `They're at five per cent battery after a brutal day, and the scrolling is holding their eyes open.`],
+      ['q', `I ask: "Do you want the whole story now, or after you've landed?"`] ],
+    h: `Scrolling can mean "I'm not here" or "my brain only holds still when something moves." You find out by asking what they think of the story, kindly, and not by deciding.` },
+  { q: `Three months in, they haven't introduced you to their friends or family. What's the reason?`,
+    o: [
+      ['s', `I'm the secret. I'm the side quest.`],
+      ['g', `Their friends are a lot, and they want me to survive the first meeting.`],
+      ['o', `They keep everything private by default, including their own breakfast.`],
+      ['q', `I say: "I'd love to meet your people when you're ready. What's the worry, or the plan?"`] ],
+    h: `"Not ready" and "not proud of you" feel identical until somebody asks.` },
+  { q: `You hoped for flowers for your birthday. They give you a phone charger with a long cable and a car window scraper. How do you read that?`,
+    o: [
+      ['s', `After everything we've been through: a scraper.`],
+      ['g', `They noticed my charger was frayed and never want me stranded. This is a flower with a warranty.`],
+      ['o', `They panicked about what counts as romantic and bought something that works.`],
+      ['q', `I say: "I love that you noticed. Next time, flowers too, and here's why they matter to me."`] ],
+    h: `Some people love by removing your annoyances. Tell them the other dialect you'd like, and they'll usually learn it.` },
+  { q: `They forget a date that matters to you, like the anniversary of your first kiss. What does it mean?`,
+    o: [
+      ['s', `Nothing matters and I mean nothing to them.`],
+      ['g', `They track how I feel, and the calendar has never been their thing.`],
+      ['o', `They remember it every day and just not on the right day.`],
+      ['q', `I say: "That date matters to me. Could you put a reminder in your phone?"`] ],
+    h: `A forgotten date tells you about their calendar until you tell them it matters. After that it tells you what they do with the information.` },
+  { q: `You had a great first date. They said so. Then two days of silence. What's going on?`,
+    o: [
+      ['s', `Ghosted after being charming. Classic.`],
+      ['g', `They need a day to process feeling good, and it freaked them out a bit.`],
+      ['o', `Their work week ate them alive.`],
+      ['q', `I send something light: "I had a great time. Text me when you surface."`] ],
+    h: `Silence after a good date has more causes than the one you picked. Most of them have nothing to do with you.` },
+  { q: `They re-load the dishwasher after you've loaded it. What does that mean?`,
+    o: [
+      ['s', `Control freak. I'm being supervised in my own kitchen.`],
+      ['g', `Chaos makes them anxious, and the dishwasher is where it lands.`],
+      ['o', `They have a system I've never seen, and nobody told me.`],
+      ['q', `I ask: "Which part bugs you most? Show me how you like it."`] ],
+    h: `Most household fights are two systems that never met. "Who's right about the cutlery" has no answer, but "what does it mean to you" does.` },
+  { q: `They say "I'm fine." Their face says municipal flood warning. What do you do?`,
+    o: [
+      ['s', `Believe them literally and go make pasta.`],
+      ['g', `Read it as "please ask me twice."`],
+      ['o', `Wait. They may not know yet what's wrong.`],
+      ['q', `I say: "You don't have to explain. Want company, or want space?"`] ],
+    h: `"I'm fine" is sometimes a request for time and sometimes a request for company. Ask which one.` },
+  { q: `They insist on splitting every bill to the cent. What's behind it?`,
+    o: [
+      ['s', `Cheapskate, with a calculator.`],
+      ['g', `Fairness is how they feel respected. They don't want debt or a power imbalance.`],
+      ['o', `They grew up with tight money and keeping accounts feels safe.`],
+      ['q', `I ask: "How do you like to handle money together?"`] ],
+    h: `The same receipt can mean fairness, fear, or a rule nobody said out loud.` },
+  { q: `They talk warmly about their ex, and you hear it. What does it say?`,
+    o: [
+      ['s', `They're still in love with their ex. Pack a bag.`],
+      ['g', `They're secure enough to say good things about someone they left, which bodes well for what they'll say about me.`],
+      ['o', `They're running a jealousy test and I'm failing it.`],
+      ['q', `I ask: "What was good about them? What did you learn?"`] ],
+    h: `Someone who can't say one kind word about any ex is also a data point.` },
+  { q: `After four months, they ask to move in together. What's driving it?`,
+    o: [
+      ['s', `Red flag. Too fast. Run.`],
+      ['g', `They've lived alone, they know what they want, and it's me.`],
+      ['o', `They're anxious about losing me, and a shared lease feels like a seatbelt.`],
+      ['q', `I say: "I like the idea. Tell me what moving in would mean to you."`] ],
+    h: `A big step can run on several fuels at once. Ask what yours is made of.` },
+  { q: `A friend cancels dinner 30 minutes before. It's the third time this year. What's happening?`,
+    o: [
+      ['s', `I'm the understudy in their life, called on when nothing better opens up.`],
+      ['g', `Their social battery hit zero, and they hate cancelling more than I hate being cancelled.`],
+      ['o', `Something at home is quietly on fire and they haven't said it.`],
+      ['q', `I reply: "No stress. Is it the dinner or the whole week that's heavy?"`] ],
+    h: `A cancellation can come from not caring, or from caring while running on empty. The text looks the same either way.` },
+  { q: `You tell your friend you got the job. They reply "congrats!!" and nothing else. What does that mean?`,
+    o: [
+      ['s', `Envy, dressed in two exclamation marks.`],
+      ['g', `They're typing in a taxi and will call tonight with all the feelings.`],
+      ['o', `Big news makes them shy, so they keep it short.`],
+      ['q', `I say: "Want to celebrate? I'm free Friday."`] ],
+    h: `Short replies can hide long feelings, in both directions.` },
+  { q: `You've planned the last ten hangouts. What's the story?`,
+    o: [
+      ['s', `I'm running a one-person friendship franchise.`],
+      ['g', `They assume I love planning, and I do, loudly.`],
+      ['o', `They're afraid of picking the wrong restaurant and being judged for it.`],
+      ['q', `I say: "Your turn to pick. I'll show up and be thrilled."`] ],
+    h: `A person who always organises looks like someone who doesn't need organising for.` },
+  { q: `You see photos of a birthday dinner you weren't at. How do you take it?`,
+    o: [
+      ['s', `Excluded. I'll start my own birthday dinner, with a smaller guest list and a longer grudge.`],
+      ['g', `The table sat eight, and someone had to be cut by a spreadsheet.`],
+      ['o', `They assumed I'd be busy, or it was too far, and nobody checked.`],
+      ['q', `I say: "Looked fun! Save me a seat next time."`] ],
+    h: `"I wasn't invited" and "I wasn't thought of" are different sentences. Only one of them hurts for the reason you think.` },
+  { q: `You invited a friend to your housewarming and said, "No pressure, come if you can." They didn't come. How do you feel?`,
+    o: [
+      ['s', `Betrayed. After I gave them cheese.`],
+      ['g', `They took me at my word, which is annoying of them and also reasonable.`],
+      ['o', `I said "no pressure" and meant "please come, I'll cry."`],
+      ['q', `I tell them: "I said no pressure and secretly hoped you'd be there."`] ],
+    h: `The invitation said one thing and meant another, and the guest believed the invitation. Say the real one.` },
+  { q: `A friend has a new baby or a new partner, and you hear from them once a month. What's changed?`,
+    o: [
+      ['s', `I've been replaced by a family-sized love.`],
+      ['g', `Their hours now come in different shapes, and I'm still in them.`],
+      ['o', `They miss me and can't see where I'd fit.`],
+      ['q', `I say: "Can we do twenty-minute walks? Or I'll come to you."`] ],
+    h: `Friendships survive new shapes when somebody proposes one.` },
+  { q: `You told a friend something private. They told their partner. How do you read it?`,
+    o: [
+      ['s', `Treason, with a side of brunch.`],
+      ['g', `For them, telling their partner is the same as thinking out loud.`],
+      ['o', `I never said it was a secret, and they had no way of knowing.`],
+      ['q', `I say: "Next time, tell me if this stays between us, and I'll tell you if it does."`] ],
+    h: `Privacy rules live in individual heads, and no two copies match.` },
+  { q: `You wanted to vent. Your friend answered with a five-step plan. What did that mean?`,
+    o: [
+      ['s', `They think I'm incompetent and need a PowerPoint.`],
+      ['g', `They love me and can't bear to watch me hurt without fixing it.`],
+      ['o', `Feelings make them nervous, and solutions are what they can offer.`],
+      ['q', `I say: "Ten minutes of venting first, then I'd love your take."`] ],
+    h: `Say what you're asking for: listen, advise, or send memes.` },
+  { q: `You cried on a friend's sofa for two hours. They've been quiet for three days. What's the reason?`,
+    o: [
+      ['s', `I was too much, and they've filed me under "exhausting."`],
+      ['g', `Holding all that left them raw, and they need a few days to recover.`],
+      ['o', `They're afraid of saying the wrong thing, so they've said nothing.`],
+      ['q', `I send: "Thank you for holding me the other night. No reply needed. Walk on Saturday?"`] ],
+    h: `After a heavy night, the person who listened can feel as bruised as the person who talked.` },
+  { q: `A friend says, "We should hang out soon!" Six months pass. What happened?`,
+    o: [
+      ['s', `They never meant it. It was a polite noise.`],
+      ['g', `They meant it completely. "Soon" just never got a date.`],
+      ['o', `They're waiting for me to pick, and I'm waiting for them.`],
+      ['q', `I reply: "Yes! Thursday or Saturday?"`] ],
+    h: `"Soon" is a feeling and Thursday is a plan.` },
+  { q: `A friend sends you reels instead of texting. What is it?`,
+    o: [
+      ['s', `They can't be bothered to write me a sentence.`],
+      ['g', `Each reel means "I thought of you," which is the whole message.`],
+      ['o', `It's the lowest-pressure way for them to stay in touch.`],
+      ['q', `I send one back with "this made me think of you too."`] ],
+    h: `Some people say "I love you" in a feed. Learn their dialect and you'll hear it everywhere.` }
+];
+
+const LABELS = {
+  s: 'the story you tell yourself',
+  g: 'a generous guess',
+  o: 'another real possibility',
+  q: 'the question'
+};
+const ROUND = 10;
+
+const MOODS = {
+  q: { face: '🪞', title: 'Professional Asker', line: `You reach for the question before the verdict. Annoyingly healthy. Keep doing it, even when your gut is loud.` },
+  s: { face: '🎬', title: 'Main Character, Unreliable Narrator', line: `Your brain writes a gripping script in five seconds flat. It's good writing. It's just not always the show that's airing.` },
+  g: { face: '🧸', title: 'Benefit-of-the-Doubt Bestie', line: `You hand out kind explanations like snacks. Lovely. A kind guess is still a guess, though, so you're allowed to check it too.` },
+  o: { face: '🌀', title: 'Plot Twist Generator', line: `For every moment you can see five other options. Great range. Now pick one and go find out if it's true.` },
+  mix: { face: '🎛️', title: 'Mixed Signals, Mixed Answers', line: `You don't have one move. Some days you narrate, some days you wonder, and some days you ask. That's most of us.` }
+};
+
+const $ = (id) => document.getElementById(id);
+let deck = [], idx = 0, tally = {};
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function show(id) {
+  ['intro', 'quiz', 'result'].forEach((s) => $(s).classList.toggle('hidden', s !== id));
+  window.scrollTo(0, 0);
+}
+
+function startRound() {
+  deck = shuffle(SCENARIOS).slice(0, ROUND);
+  idx = 0;
+  tally = { s: 0, g: 0, o: 0, q: 0 };
+  show('quiz');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const item = deck[idx];
+  $('count').textContent = (idx + 1) + ' / ' + deck.length;
+  $('fill').style.width = ((idx) / deck.length * 100) + '%';
+  $('question').textContent = item.q;
+  $('reveal').classList.add('hidden');
+  $('opts').classList.remove('revealed');
+  const box = $('opts');
+  box.textContent = '';
+  shuffle(item.o).forEach(([type, text]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'opt' + (type === 'q' ? ' curious' : '');
+    b.dataset.type = type;
+    const label = document.createElement('span');
+    label.className = 'label';
+    label.textContent = LABELS[type];
+    const body = document.createElement('span');
+    body.textContent = text;
+    const br = document.createElement('br');
+    b.append(label, br, body);
+    b.addEventListener('click', () => pick(b, type));
+    box.appendChild(b);
+  });
+  $('next').textContent = idx === deck.length - 1 ? 'See my mirror' : 'Next';
+}
+
+function pick(btn, type) {
+  tally[type]++;
+  document.querySelectorAll('.opt').forEach((o) => { o.disabled = true; });
+  btn.classList.add('picked');
+  $('opts').classList.add('revealed');
+  $('honest').textContent = deck[idx].h;
+  $('reveal').classList.remove('hidden');
+  $('next').focus({ preventScroll: false });
+}
+
+function next() {
+  idx++;
+  if (idx >= deck.length) return showResult();
+  renderQuestion();
+  window.scrollTo(0, 0);
+}
+
+function showResult() {
+  $('fill').style.width = '100%';
+  const entries = Object.entries(tally).sort((a, b) => b[1] - a[1]);
+  const mood = (entries[0][1] === entries[1][1]) ? MOODS.mix : MOODS[entries[0][0]];
+  $('face').textContent = mood.face;
+  $('mood').textContent = mood.title;
+  $('moodline').textContent = mood.line;
+
+  const t = $('tally');
+  t.textContent = '';
+  ['s', 'g', 'o', 'q'].forEach((k) => {
+    const row = document.createElement('div');
+    row.className = 'row' + (k === 'q' ? ' curious' : '');
+    const name = document.createElement('span');
+    name.textContent = LABELS[k];
+    const track = document.createElement('div');
+    track.className = 'track';
+    const fill = document.createElement('i');
+    fill.style.width = (tally[k] / deck.length * 100) + '%';
+    track.appendChild(fill);
+    const n = document.createElement('span');
+    n.textContent = tally[k];
+    row.append(name, track, n);
+    t.appendChild(row);
+  });
+
+  $('mirrornote').textContent = `No score here, and no right answer. Your first read is sometimes correct. The trick is that asking is how you find out which times.`;
+  window._shareText = `I got "${mood.title}" on ask first: same moment, four stories, one of them is a question. ${location.href}`;
+  show('result');
+}
+
+async function share() {
+  try {
+    await navigator.clipboard.writeText(window._shareText);
+    $('share').textContent = 'Copied';
+  } catch (e) {
+    $('share').textContent = 'Copy failed';
+  }
+  setTimeout(() => { $('share').textContent = 'Copy my result'; }, 2000);
+}
+
+$('start').addEventListener('click', startRound);
+$('next').addEventListener('click', next);
+$('again').addEventListener('click', startRound);
+$('share').addEventListener('click', share);
+</script>
+</body>
+</html>
