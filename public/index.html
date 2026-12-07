@@ -99,12 +99,16 @@
     letter-spacing: .07em;
     margin-bottom: 4px;
   }
-  .revealed .opt .label { display: inline-block; border: 2px solid var(--ink); border-radius: 6px; padding: 1px 7px; background: var(--paper); }
-  .revealed .opt { opacity: .62; box-shadow: 2px 2px 0 var(--ink); }
-  .revealed .opt.picked { opacity: 1; background: var(--mint); box-shadow: 4px 4px 0 var(--ink); }
-  .revealed .opt.open:not(.picked) { opacity: 1; background: #e9fff5; }
-  .honest { margin-top: 20px; background: var(--yellow); border: 3px solid var(--ink); border-radius: 14px; padding: 14px 16px; animation: pop .25s ease; }
-  .honest b { text-transform: uppercase; font-size: .78rem; letter-spacing: .07em; display: block; margin-bottom: 4px; }
+  .revealed .opt { opacity: .55; box-shadow: 2px 2px 0 var(--ink); }
+  .revealed .opt.picked { opacity: 1; background: var(--lilac); box-shadow: 4px 4px 0 var(--ink); }
+  .look { border: 3px solid var(--ink); border-radius: 14px; background: #fff; margin-bottom: 10px; }
+  .look summary { cursor: pointer; padding: 10px 14px; font-weight: 800; }
+  .look .inner { padding: 0 14px 14px; font-size: .92rem; }
+  .look ul { padding-left: 0; list-style: none; margin: 8px 0; display: grid; gap: 6px; }
+  .look li { border: 2px solid var(--ink); border-radius: 10px; padding: 8px 10px; }
+  .look li.you { background: var(--lilac); }
+  .look li small { display: block; font-weight: 900; text-transform: uppercase; font-size: .68rem; letter-spacing: .07em; }
+  .look .bit { background: var(--yellow); border: 2px solid var(--ink); border-radius: 10px; padding: 8px 10px; }
   .next { margin-top: 18px; text-align: right; }
   @keyframes pop { from { transform: scale(.97); opacity: 0; } to { transform: scale(1); opacity: 1; } }
   .mirror {
@@ -123,7 +127,10 @@
   .row { display: grid; grid-template-columns: 170px 1fr 28px; align-items: center; gap: 8px; font-size: .85rem; font-weight: 800; }
   .row .track { height: 16px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; overflow: hidden; }
   .row .track i { display: block; height: 100%; background: var(--pink); border-right: 2px solid var(--ink); }
-  .row.open .track i { background: var(--mint); }
+  .row.m .track i { background: var(--lilac); }
+  .row.t .track i { background: var(--yellow); }
+  .row.w .track i { background: var(--mint); }
+  .row.c .track i { background: var(--pink); }
   .note { border: 3px dashed var(--ink); border-radius: 14px; padding: 12px 14px; font-size: .95rem; margin-bottom: 18px; background: #fff; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; }
   .hidden { display: none; }
@@ -137,8 +144,10 @@
   <span class="logo">hold your thought</span>
 
   <section id="intro" class="card">
-    <h1 class="hero">Same moment.<br>Four reactions.<br>Hold your <mark>thought</mark>.</h1>
-    <p class="sub">A cancelled plan. A one-word reply. A gift that missed. You'll get 25 small moments and four ways to react to each: turn it on yourself, turn it on them, or leave room for what you don't know. No right answers, just a mirror at the end.</p>
+    <h1 class="hero">Same moment.<br>Different <mark>stories</mark>.</h1>
+    <p class="sub">Most of us have lost someone, or nearly did, over a story we made up in five seconds. They went quiet, so they don't care. They cancelled, so I'm not a priority. Then a label like "avoidant" or "not trying" turns the story into a fact.</p>
+    <p class="sub">These are 25 ordinary moments between partners, lovers and friends. Answer the way you honestly would. There's no good answer and no score.</p>
+    <p class="sub">Nothing here is meant to shame you. It's here to get us curious about what the other person might be going through, and maybe bring people a little closer.</p>
     <button class="btn" id="start">Okay, show me</button>
     <p class="fine">Takes about five minutes. Your answers stay on your device.</p>
   </section>
@@ -149,7 +158,6 @@
     <h2 class="q" id="question"></h2>
     <div class="opts" id="opts"></div>
     <div id="reveal" class="hidden">
-      <div class="honest"><b>The honest bit</b><span id="honest"></span></div>
       <div class="next"><button class="btn" id="next">Next</button></div>
     </div>
   </section>
@@ -162,6 +170,7 @@
     </div>
     <div class="tally" id="tally"></div>
     <div class="note" id="mirrornote"></div>
+    <div id="lookback"></div>
     <div class="actions">
       <button class="btn" id="again">Play again</button>
       <button class="btn alt" id="share">Copy my result</button>
@@ -352,24 +361,24 @@ const SCENARIOS = [
 ];
 
 const LABELS = {
-  m: 'turn it on yourself',
-  t: 'turn it on them',
-  w: 'hold it open: wonder',
-  c: 'hold it open: check in'
+  m: 'turned it on yourself',
+  t: 'turned it on them',
+  w: 'wondered what else could be true',
+  c: 'checked in with them'
 };
 const OPEN = { w: true, c: true };
 const ORDER = ['m', 't', 'w', 'c'];
 
 const MOODS = {
-  m: { face: '🫥', title: `It's Probably Me`, line: `You reach for "what did I do?" before anything else. That's a lot of weight to carry for other people's moods. Some of it was never yours.` },
-  t: { face: '⚖️', title: 'Case Closed', line: `You read the moment and reach a verdict fast. Sometimes you're right. Sometimes the verdict was five seconds and a long week.` },
-  w: { face: '🫧', title: 'Thought Holder', line: `You leave room for what you can't see. Rare and lovely. Just don't live in the waiting room: sometimes the answer is two sentences away.` },
-  c: { face: '🪞', title: 'Hold, Then Check', line: `You hold the thought, then go and find out. Annoyingly healthy. Keep doing it, even when your gut is loud.` },
-  mix: { face: '🎛️', title: 'Mixed Signals, Mixed Answers', line: `You don't have one move. Some days you blame yourself, some days them, and some days you hold the thought. That's most of us.` }
+  m: { face: '🫥', title: 'The Inward Looker', line: `When something lands, you look at yourself first. That comes from caring how you show up. The blind spot: not every moment was about you.` },
+  t: { face: '⚖️', title: 'The Straight Reader', line: `You trust what you saw and you say what you think. That takes honesty. The blind spot: there's a side of it you couldn't see from where you stood.` },
+  w: { face: '🫧', title: 'The Open Hand', line: `You leave room for what you can't see. That takes patience. The blind spot: sometimes the answer is one conversation away.` },
+  c: { face: '🪞', title: 'The Door Knocker', line: `You'd rather find out than guess. That takes nerve. The blind spot: not every moment needs a conversation, and not every answer comes when you ask.` },
+  mix: { face: '🎛️', title: 'A Bit of Everything', line: `You don't have one move. Some moments you look inward, some outward, some you hold open. That's most of us.` }
 };
 
 const $ = (id) => document.getElementById(id);
-let deck = [], idx = 0, tally = {};
+let deck = [], idx = 0, tally = {}, answers = [];
 
 function shuffle(arr) {
   const a = arr.slice();
@@ -388,6 +397,7 @@ function show(id) {
 function startRound() {
   deck = shuffle(SCENARIOS);
   idx = 0;
+  answers = [];
   tally = { m: 0, t: 0, w: 0, c: 0 };
   show('quiz');
   renderQuestion();
@@ -405,14 +415,9 @@ function renderQuestion() {
   shuffle(item.o).forEach(([type, text]) => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'opt' + (OPEN[type] ? ' open' : '');
+    b.className = 'opt';
     b.dataset.type = type;
-    const label = document.createElement('span');
-    label.className = 'label';
-    label.textContent = LABELS[type];
-    const body = document.createElement('span');
-    body.textContent = text;
-    b.append(label, document.createElement('br'), body);
+    b.textContent = text;
     b.addEventListener('click', () => pick(b, type));
     box.appendChild(b);
   });
@@ -424,7 +429,7 @@ function pick(btn, type) {
   document.querySelectorAll('.opt').forEach((o) => { o.disabled = true; });
   btn.classList.add('picked');
   $('opts').classList.add('revealed');
-  $('honest').textContent = deck[idx].h;
+  answers.push({ item: deck[idx], type });
   $('reveal').classList.remove('hidden');
   $('next').focus({ preventScroll: false });
 }
@@ -448,7 +453,7 @@ function showResult() {
   t.textContent = '';
   ORDER.forEach((k) => {
     const row = document.createElement('div');
-    row.className = 'row' + (OPEN[k] ? ' open' : '');
+    row.className = 'row ' + k;
     const name = document.createElement('span');
     name.textContent = LABELS[k];
     const track = document.createElement('div');
@@ -462,9 +467,37 @@ function showResult() {
     t.appendChild(row);
   });
 
-  const left = tally.w + tally.c;
-  $('mirrornote').textContent = `You left room for what you couldn't know ${left} of ${deck.length} times. There's no score and no right answer: sometimes your first read is correct. Holding the thought long enough to check is how you find out which times.`;
+  $('mirrornote').textContent = `This isn't a score, and none of these is the right way to be. Your first read is sometimes correct. Holding it a little longer is how you find out which times.`;
   window._shareText = `I got "${mood.title}" on Hold Your Thought: same moment, four reactions. ${location.href}`;
+  const lb = $('lookback');
+  lb.textContent = '';
+  const head = document.createElement('p');
+  head.className = 'fine';
+  head.textContent = 'Look back at each moment, and what else could have been true.';
+  lb.appendChild(head);
+  answers.forEach((a, i) => {
+    const d = document.createElement('details');
+    d.className = 'look';
+    const sm = document.createElement('summary');
+    sm.textContent = (i + 1) + '. ' + a.item.q;
+    const inner = document.createElement('div');
+    inner.className = 'inner';
+    const ul = document.createElement('ul');
+    a.item.o.forEach(([type, text]) => {
+      const li = document.createElement('li');
+      if (type === a.type) li.className = 'you';
+      const small = document.createElement('small');
+      small.textContent = (type === a.type ? 'you picked \u00b7 ' : '') + LABELS[type];
+      li.append(small, document.createTextNode(text));
+      ul.appendChild(li);
+    });
+    const bit = document.createElement('div');
+    bit.className = 'bit';
+    bit.textContent = a.item.h;
+    inner.append(ul, bit);
+    d.append(sm, inner);
+    lb.appendChild(d);
+  });
   show('result');
 }
 
