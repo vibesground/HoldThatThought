@@ -80,6 +80,13 @@
     </div>
   </section>
 
+  <section id="between" class="card hidden">
+    <p class="quote">That was partners and lovers.</p>
+    <p class="sub">Friendships get misread too, and just as quietly. Eight more moments, if you'd like them.</p>
+    <button class="btn" id="moreFriends">Keep going: friends</button>
+    <button class="btn alt" id="finishNow">See how it went</button>
+  </section>
+
   <section id="end" class="card hidden">
     <p class="quote">No single moment decides a relationship.</p>
     <p class="sub">Here is how your moments went. None of these is who you are. Most of us do all three, depending on who it is and how tired we are.</p>
@@ -92,7 +99,7 @@
 <script>
 // s = went quiet and built a story, a = said it hot, q = asked. Types are never shown while answering.
 // Each option: [type, text, line shown after submitting]. "them" = one believable version of the other side.
-const OPENING = [
+const PARTNERS_FIRST = [
   { n: 'Dara', q: `You cooked for Dara. Later they ask how you made it, down to every ingredient. They don't post anything about it.`,
     o: [
       ['s', `I say nothing and decide Dara isn't loving me publicly or loudly enough.`, `"If they were proud of me, people would know."`],
@@ -111,12 +118,12 @@ const OPENING = [
       ['a', `I tell Ari they always do this and I'm tired of being pushed out.`, `Being left out is the thing I can't stand, so I get loud before I can feel it.`],
       ['q', `I ask Ari if I can be in the same room while we each do our own thing.`, `Hearing "not tonight" without taking it as a verdict.`] ],
     them: `Ari's battery is low, and time alone is how they refill. They asked because they want to come back to you with something left.` },
-  { n: 'Noor', q: `Noor starts calling you a nickname you've never heard, and doesn't explain it.`,
+  { n: 'Noor', q: `Noor tells you they'd like to stop calling you "babe" and find a name that belongs only to the two of you, because they want a language that's just yours.`,
     o: [
-      ['s', `I smile, then wonder if it's a joke I'm not in on.`, `"Maybe something is being said about me that I can't see."`],
-      ['a', `I tell Noor to drop the weird names and just use my name.`, `Not understanding something feels like being left out, so I push it away first.`],
-      ['q', `I ask Noor where it came from.`, `Admitting you don't know, and not minding if it looks silly.`] ],
-    them: `Noor made it up because the two of you have started to feel like your own small world. It's their way of saying you're not like anyone else.` },
+      ['s', `I say that sounds nice, then wonder privately if Noor is being a bit odd.`, `"If I don't understand it, it must be strange." Not getting something can feel like being on the outside of it.`],
+      ['a', `I tell Noor that babe is fine and the made-up names are a bit much.`, `Something new that I don't understand feels like pressure, so I push it away.`],
+      ['q', `I ask Noor what kind of name they have in mind, and what it would mean to them.`, `Staying curious about something you don't understand yet.`] ],
+    them: `Noor wants words that belong only to the two of you. "Babe" could be anyone's, and they'd like you to have a name nobody else has ever been called.` },
   { n: 'Leo', q: `Leo says something that touches you and aches a bit, like "I wish we'd met sooner."`,
     o: [
       ['s', `I decide the relationship will always carry a bit of sadness.`, `"If there's an ache, I must have put it there."`],
@@ -140,7 +147,37 @@ const OPENING = [
       ['s', `I say okay, then spend the evening convinced Sam is hiding something from me.`, `"I probably did something, and I'll find out later."`],
       ['a', `I tell Sam to stop pretending and say what's wrong.`, `Being kept out of the loop feels like being shut out.`],
       ['q', `I ask Sam if they'd like company or some space.`, `Being able to hear either answer.`] ],
-    them: `Sam's day has been long, and "fine" is the shortest sentence they had left. They may not know yet what's wrong, and they're hoping you'll stay close without needing an explanation.` },
+    them: `Sam's day has been long, and "fine" is the shortest sentence they had left. They may not know yet what's wrong, and they're hoping you'll stay close without needing an explanation.` }
+];
+
+const PARTNERS_MORE = [
+  { n: 'Soo', q: `You like to talk and feel close with Soo before anything physical. Soo says that starts to feel like a rule they have to pass.`,
+    o: [
+      ['s', `I decide I'm too much, and I start asking for less.`, `"If my needs are a burden, I'll make them smaller."`],
+      ['a', `I tell Soo that wanting to feel close first is normal, and the problem is theirs.`, `Being called rigid stings, so I hit back first.`],
+      ['q', `I ask Soo which part feels like a rule, and what would make closeness feel easy for them.`, `Hearing how my need feels from the other side, without taking it as proof I'm too much.`] ],
+    them: `For Soo, closeness comes through touch first and words after. A talk beforehand feels like an exam they might fail. They aren't rejecting you. They're afraid of getting it wrong.` },
+  { n: 'Eli', q: `After a hard talk, Eli says, "I need some time to think." They don't say about what.`,
+    o: [
+      ['s', `I decide Eli is working out how to leave.`, `"When people need to think, it's about whether to stay."`],
+      ['a', `I tell Eli to say what they're thinking now, because I can't wait.`, `Waiting without knowing is the hardest part, so I try to make it stop.`],
+      ['q', `I ask Eli when they'd like to pick it up again, and if there's anything I can do meanwhile.`, `Waiting without an answer, and trusting that "time to think" isn't a goodbye.`] ],
+    them: `Eli works things out alone before they can say them. They aren't deciding whether to stay. They're looking for the right words so they don't say something that hurts you.` },
+  { n: 'Jo', q: `You've been seeing Jo for a few months. Jo says they love spending time with you, but has never said what the two of you are.`,
+    o: [
+      ['s', `I decide I'm someone Jo keeps around until something better comes along.`, `"I'm not someone people choose."`],
+      ['a', `I tell Jo to make up their mind, because I'm not waiting forever.`, `Not knowing where I stand feels unsafe, so I push for an answer.`],
+      ['q', `I ask Jo what they'd call this, and tell them what I'd like it to be.`, `Saying what you want before you know whether they want the same thing.`] ],
+    them: `Jo does love being with you. Putting a name on it feels big to them, and they've been putting it off. They'd want to know it's been weighing on you.` },
+  { n: 'Kit', q: `Kit tells you, glowing, how brilliant and warm a colleague is. They go on for a while.`,
+    o: [
+      ['s', `I hear it as Kit telling me she's better than I am.`, `"There's always someone better, and they've noticed."`],
+      ['a', `I tell Kit to stop going on about her.`, `Hearing someone else praised feels like being ranked, so I'd rather end the list.`],
+      ['q', `I ask Kit what they admire about her, and tell them it left me feeling a bit small.`, `Admitting a small, embarrassing feeling out loud.`] ],
+    them: `Kit admires people out loud and isn't comparing anyone. It never crossed their mind that you might be listening for where you stand.` }
+];
+
+const FRIENDS = [
   { n: 'Jun', q: `Jun cancels dinner 30 minutes before. It's the third time this year.`,
     o: [
       ['s', `I turn it over in my head and start to feel Jun doesn't care.`, `"I'm their backup plan."`],
@@ -152,64 +189,13 @@ const OPENING = [
       ['s', `I keep planning and quietly decide Theo only turns up because I do the work.`, `"If I stopped, we'd drift. I must want this more than they do."`],
       ['a', `I tell Theo I'm tired of always being the one who plans.`, `Doing it all makes me feel not needed as a person.`],
       ['q', `I ask Theo if they'd like to pick the next one.`, `Being willing to see what happens if you stop.`] ],
-    them: `Theo assumes you enjoy planning, or worries they'll pick something wrong and let you down.` }
-];
-
-const REST = [
-  { n: 'Mei', q: `You've been seeing Mei for three months and haven't met their friends or family.`,
-    o: [
-      ['s', `I tell myself Mei is keeping me hidden.`, `"I'm not someone they'd be proud to introduce."`],
-      ['a', `I tell Mei that three months is long enough and I deserve to be introduced.`, `I want proof I'm real to them, and I want it now.`],
-      ['q', `I ask Mei how they think about introducing me to people.`, `Being ready for an answer that isn't a date on the calendar.`] ],
-    them: `Mei is private about relationships. Introducing someone feels like handing them over to everyone's opinions, and Mei is protecting this one.` },
-  { n: 'Rin', q: `You hoped for flowers on your birthday. Rin gives you a phone charger with a long cable and a car window scraper.`,
-    o: [
-      ['s', `I say thanks, then privately decide Rin didn't think about me at all.`, `I wanted to be thought about, and I wasn't. Wanting flowers now feels like too much to admit.`],
-      ['a', `I tell Rin it's the least romantic gift I've ever received.`, `Disappointment turned into a joke with a point.`],
-      ['q', `I ask Rin how they chose it.`, `Being curious about a gift that let you down, instead of keeping score.`] ],
-    them: `Rin noticed your phone is always dying and your windscreen is always icy. To them, being useful is how love looks, and they were proud of it.` },
-  { n: 'Tess', q: `Tess forgets a date that means a lot to you, like the anniversary of your first kiss.`,
-    o: [
-      ['s', `I say nothing and decide it matters less to Tess than it does to me.`, `"I care about small things more than other people do."`],
-      ['a', `I tell Tess that if it mattered to them, they'd have remembered.`, `Remembering feels like the proof, so forgetting feels like a verdict.`],
-      ['q', `I tell Tess I was hoping they'd remember, and ask how they keep track of dates.`, `Letting someone know that something small matters to you.`] ],
-    them: `Dates slip past Tess for everything, including their own. They show love by doing things, and they'd have wanted to know.` },
-  { n: 'Ravi', q: `You had a great first date with Ravi, and they said so too. Then two days of silence.`,
-    o: [
-      ['s', `I replay what I said and decide I put them off.`, `"I'm easy to like at first and easy to leave."`],
-      ['a', `I message Ravi that it's rude to say you had a great time and then vanish.`, `Not knowing is unbearable, so I turn it into a charge.`],
-      ['q', `I send Ravi a short, friendly message saying I enjoyed it, and ask how their week is going.`, `Sending it knowing the reply might not come.`] ],
-    them: `Ravi's week got busy, and the date felt bigger than they expected. They've been drafting a reply and want it to sound right.` },
-  { n: 'Nico', q: `You load the dishwasher. Nico quietly reloads it.`,
-    o: [
-      ['s', `I say nothing and conclude Nico thinks I can't do anything right.`, `"I'm not good enough at the small stuff."`],
-      ['a', `I tell Nico that if they want it done their way, they can do it themselves.`, `Being redone feels like being corrected as a person.`],
-      ['q', `I ask Nico how they like it loaded, and why.`, `Being curious about the thing that just stung.`] ],
-    them: `Nico has a system nobody ever explained, something they learned young or just find calming. It isn't a comment on you.` },
-  { n: 'Yuki', q: `Yuki insists on splitting every bill exactly, down to the cent.`,
-    o: [
-      ['s', `I say fine, and decide Yuki doesn't trust me with money.`, `"They're keeping count because they're keeping an exit."`],
-      ['a', `I tell Yuki it's petty to count cents on a dinner.`, `Being counted feels like being treated as a transaction.`],
-      ['q', `I ask Yuki how they like to handle money between us.`, `Talking about money without it turning into a verdict on the relationship.`] ],
-    them: `Even feels safe to Yuki, maybe from how money was handled growing up. Fair is their way of saying they don't want to owe you or be owed.` },
-  { n: 'Zara', q: `After four months, Zara asks if you'd like to move in together.`,
-    o: [
-      ['s', `I say I'll think about it, then convince myself Zara just wants someone around, and it could be anyone.`, `"Nobody picks me on purpose."`],
-      ['a', `I tell Zara it's far too soon and ask what the rush is.`, `Fast makes me feel cornered, and cornered comes out as pushback.`],
-      ['q', `I ask Zara what moving in together means to them.`, `Staying open to an answer that isn't tidy.`] ],
-    them: `Zara feels sure about you, and a little scared of losing you. Moving in feels like making it real.` },
+    them: `Theo assumes you enjoy planning, or worries they'll pick something wrong and let you down.` },
   { n: 'Lena', q: `You tell Lena you got the job. She replies "congrats!!" and nothing else.`,
     o: [
       ['s', `I wonder if Lena is jealous and not saying so, and I wish I hadn't shared.`, `"Good news makes people pull away from me. I probably sounded like I was bragging."`],
       ['a', `I tell Lena I expected more than a one-liner.`, `I wanted my good news to be met, and it wasn't.`],
       ['q', `I ask Lena if she'd like to celebrate properly this week.`, `Asking for the thing you wanted after getting less.`] ],
     them: `Big news makes Lena a little shy, and she's busy. She's thrilled, and "congrats!!" was the fastest way to say it. She meant to reply properly later.` },
-  { n: 'Sasha', q: `You see photos of a birthday dinner you weren't invited to. Sasha is in them.`,
-    o: [
-      ['s', `I scroll for a while and decide I was left out on purpose.`, `"There's something about me they didn't want at the table."`],
-      ['a', `I message Sasha that it was thoughtful of them to leave me out.`, `Hurt that comes out as sarcasm.`],
-      ['q', `I tell Sasha the photos looked fun, and ask if I could be included next time.`, `Showing you're hurt without turning it into a weapon.`] ],
-    them: `It was a small table and a one-off. Sasha assumed you'd be busy, hadn't thought about it much, and would feel awful if they knew it stung.` },
   { n: 'Bea', q: `You invited Bea to your housewarming and said, "No pressure, come if you can." She didn't come.`,
     o: [
       ['s', `I say it's fine, and decide Bea didn't care enough to show up.`, `"I'm hard to show up for."`],
@@ -234,24 +220,12 @@ const REST = [
       ['a', `I tell Pia I didn't ask for advice.`, `I wanted to be held and got handed a to-do list.`],
       ['q', `I tell Pia I mostly wanted to vent first, and ask if we can get to the plan after.`, `Asking for what you need while it's still raw.`] ],
     them: `To Pia, caring means helping. Watching you struggle without fixing it feels unbearable to them.` },
-  { n: 'Cal', q: `You cried on Cal's sofa for two hours. They've been quiet for three days.`,
-    o: [
-      ['s', `I decide I was too much for Cal.`, `"People like me until they see all of it."`],
-      ['a', `I tell Cal it's rude to go silent after I opened up.`, `Being exposed and then left alone is its own kind of hurt.`],
-      ['q', `I thank Cal for that night and ask how they are.`, `Caring about them while you're still the raw one.`] ],
-    them: `Holding your feelings left Cal worn out, and they need a few days to recover. They've wanted to text and haven't found the words.` },
   { n: 'Wen', q: `Wen says, "We should hang out soon!" Six months go by.`,
     o: [
       ['s', `I decide Wen never meant it.`, `"I'm not worth making a plan for."`],
       ['a', `I tell Wen that people who say "soon" and don't mean it are annoying.`, `I got hopeful and let down again, and it's easier to be irritated than sad.`],
       ['q', `I ask Wen if either of two dates works for them.`, `Turning "soon" into a real day, and being fine if it doesn't land.`] ],
-    them: `Wen meant it every time. Nobody picked a date, and the longer it goes, the more awkward it feels to bring it up.` },
-  { n: 'Hugo', q: `Hugo keeps sending you reels instead of writing to you.`,
-    o: [
-      ['s', `I decide Hugo can't be bothered to write to me.`, `"I'm not worth a real message."`],
-      ['a', `I tell Hugo to stop sending reels and write something properly.`, `I want words from them, and I'm saying it as a complaint.`],
-      ['q', `I ask Hugo if the reels are how they say hi.`, `Being a little playful about something that stung.`] ],
-    them: `Every reel is Hugo saying "I thought of you." It's the lowest-effort way to say it, so they can do it every day.` }
+    them: `Wen meant it every time. Nobody picked a date, and the longer it goes, the more awkward it feels to bring it up.` }
 ];
 
 const SUMMARY = { s: 'Went quiet and built a story', a: 'Said it hot', q: 'Asked' };
@@ -262,7 +236,7 @@ const OUTCOME_LINE = {
 };
 const $ = (id) => document.getElementById(id);
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-function show(id) { ['intro', 'quiz', 'end'].forEach((s) => $(s).classList.toggle('hidden', s !== id)); window.scrollTo(0, 0); }
+function show(id) { ['intro', 'quiz', 'between', 'end'].forEach((s) => $(s).classList.toggle('hidden', s !== id)); window.scrollTo(0, 0); }
 
 // --- the stage: two universes ---------------------------------------------
 const cv = $('stage'), c = cv.getContext('2d');
@@ -359,17 +333,16 @@ function frame(ms) {
 requestAnimationFrame(frame);
 
 // --- flow ----------------------------------------------------------------
-let deck = [], idx = 0, picked = null, counts = {};
-function start() {
-  deck = OPENING.concat(shuffle(REST));
-  idx = 0; counts = { s: 0, a: 0, q: 0 };
-  show('quiz'); render();
-}
+const ROUNDS = ['Partners and lovers', 'Friends'];
+let round = 0, deck = [], idx = 0, picked = null, counts = { s: 0, a: 0, q: 0 };
+function buildDeck(r) { return r === 0 ? PARTNERS_FIRST.concat(shuffle(PARTNERS_MORE)) : shuffle(FRIENDS); }
+function start() { round = 0; counts = { s: 0, a: 0, q: 0 }; beginRound(); }
+function beginRound() { deck = buildDeck(round); idx = 0; show('quiz'); render(); }
 function render() {
   const m = deck[idx];
   picked = null;
   neutral(m.n);
-  $('step').textContent = `${idx + 1} of ${deck.length}`;
+  $('step').textContent = `${ROUNDS[round]} \u00b7 ${idx + 1} of ${deck.length}`;
   $('fill').style.width = (idx / deck.length * 100) + '%';
   $('q').textContent = m.q;
   $('submit').disabled = true; $('submit').classList.remove('hidden');
@@ -387,7 +360,7 @@ function render() {
     });
     box.appendChild(b);
   });
-  $('next').textContent = idx === deck.length - 1 ? 'See how it went' : 'Next';
+  $('next').textContent = idx === deck.length - 1 ? (round === 0 ? 'Continue' : 'See how it went') : 'Next';
 }
 function submit() {
   if (!picked) return;
@@ -407,22 +380,28 @@ function submit() {
 }
 function results() {
   neutral('Someone you love');
-  $('fill').style.width = '100%';
+  const total = counts.s + counts.a + counts.q || 1;
   const t = $('tally'); t.textContent = '';
   ['q', 's', 'a'].forEach((k) => {
     const row = document.createElement('div'); row.className = 'row ' + k;
     const name = document.createElement('span'); name.textContent = SUMMARY[k];
     const track = document.createElement('div'); track.className = 'track';
-    const fill = document.createElement('i'); fill.style.width = (counts[k] / deck.length * 100) + '%';
+    const fill = document.createElement('i'); fill.style.width = (counts[k] / total * 100) + '%';
     track.appendChild(fill);
     const n = document.createElement('span'); n.textContent = counts[k];
     row.append(name, track, n); t.appendChild(row);
   });
   show('end');
 }
+function afterRound() {
+  neutral('Someone you love');
+  if (round === 0) show('between'); else results();
+}
 $('begin').addEventListener('click', start);
 $('submit').addEventListener('click', submit);
-$('next').addEventListener('click', () => { idx++; if (idx >= deck.length) results(); else { render(); window.scrollTo(0, 0); } });
+$('next').addEventListener('click', () => { idx++; if (idx >= deck.length) afterRound(); else { render(); window.scrollTo(0, 0); } });
+$('moreFriends').addEventListener('click', () => { round = 1; beginRound(); });
+$('finishNow').addEventListener('click', results);
 $('again').addEventListener('click', start);
 neutral('Someone you love');
 </script>
