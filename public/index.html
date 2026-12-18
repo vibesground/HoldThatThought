@@ -353,7 +353,7 @@ requestAnimationFrame(frame);
 // --- flow ----------------------------------------------------------------
 const ROUNDS = ['Partners and lovers', 'Friends'];
 let round = 0, deck = [], idx = 0, picked = null, counts = { s: 0, a: 0, q: 0 };
-function buildDeck(r) { return r === 0 ? PARTNERS_FIRST.concat(shuffle(PARTNERS_MORE)) : shuffle(FRIENDS); }
+function buildDeck(r) { return r === 0 ? shuffle(PARTNERS_FIRST.concat(PARTNERS_MORE)) : shuffle(FRIENDS); }
 function start() { round = 0; counts = { s: 0, a: 0, q: 0 }; beginRound(); }
 function beginRound() { deck = buildDeck(round); idx = 0; show('quiz'); render(); }
 function render() {
