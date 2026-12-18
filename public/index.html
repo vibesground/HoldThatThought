@@ -82,7 +82,7 @@
 
   <section id="between" class="card hidden">
     <p class="quote">That was partners and lovers.</p>
-    <p class="sub">Friendships get misread too, and just as quietly. Seven more moments, if you'd like them.</p>
+    <p class="sub">Friendships get misread too, and just as quietly. Four more moments, if you'd like them.</p>
     <button class="btn" id="moreFriends">Keep going: friends</button>
     <button class="btn alt" id="finishNow">See how it went</button>
   </section>
@@ -354,7 +354,8 @@ requestAnimationFrame(frame);
 // --- flow ----------------------------------------------------------------
 const ROUNDS = ['Partners and lovers', 'Friends'];
 let round = 0, deck = [], idx = 0, picked = null, counts = { s: 0, a: 0, q: 0 };
-function buildDeck(r) { return r === 0 ? shuffle(PARTNERS_FIRST.concat(PARTNERS_MORE)) : shuffle(FRIENDS); }
+const PER_ROUND = [8, 4];
+function buildDeck(r) { return shuffle(r === 0 ? PARTNERS_FIRST.concat(PARTNERS_MORE) : FRIENDS).slice(0, PER_ROUND[r]); }
 function start() { round = 0; counts = { s: 0, a: 0, q: 0 }; beginRound(); }
 function beginRound() { deck = buildDeck(round); idx = 0; show('quiz'); render(); }
 function render() {
