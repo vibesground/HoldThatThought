@@ -91,6 +91,7 @@
     <p class="quote">No single moment decides a relationship.</p>
     <p class="sub">Here is how your moments went. None of these is who you are. Most of us do all three, depending on who it is and how tired we are.</p>
     <div class="tally" id="tally"></div>
+    <p class="sub">Sometimes the story turns out to be true. Asking is how you find out, and if it keeps happening, that's worth knowing too.</p>
     <p class="sub">Being seen clearly is something we can give each other, one question at a time.</p>
     <button class="btn alt" id="again">Go again</button>
   </section>
@@ -104,50 +105,50 @@ const PARTNERS_FIRST = [
     o: [
       ['s', `I say nothing and decide Dara isn't loving me publicly or loudly enough.`, `"If they were proud of me, people would know."`],
       ['a', `I tell Dara it would be nice if they showed they were proud of me sometimes.`, `Wanting to be seen, said as a complaint.`],
-      ['q', `I ask Dara what made them want every detail.`, `Letting go of the idea that love has to be visible.`] ],
-    them: `Dara wants to cook it themselves, to go back through the evening the way you lived it. It was too personal to post, and this is their quiet way of following along with you.` },
+      ['q', `I ask Dara why they're so into the details all of a sudden.`, `Letting go of the idea that love has to be visible.`] ],
+    them: `Maybe Dara wants to cook it themselves, to go back through the evening the way you lived it. It might have felt too personal to post, and this could be their quiet way of following along with you.` },
   { n: 'Mika', q: `You'd like more physical closeness with Mika than you've been getting lately.`,
     o: [
       ['s', `I don't say anything, and I start to feel Mika isn't attracted to me anymore.`, `"Maybe I'm not wanted." Not asking feels safer than hearing it.`],
       ['a', `I tell Mika they never make an effort, and I'm tired of being the one who wants it.`, `"If I have to ask, it doesn't count." Wanting more feels like begging, so it comes out as a complaint.`],
-      ['q', `I tell Mika I'd like more closeness, and ask how they've been feeling about us lately.`, `Saying you want something out loud, knowing the answer might sting.`] ],
-    them: `Mika has been running on empty. The wanting hasn't gone; stress crowded it out. They've been dreading this talk because they don't want you to feel unwanted.` },
+      ['q', `I say I've been missing us being close, and ask if it's been the same for them.`, `Saying you want something out loud, knowing the answer might sting.`] ],
+    them: `Maybe Mika has been running on empty, and stress has crowded out the wanting without it going away. They might even have been dreading this talk, because they didn't want you to feel unwanted.` },
   { n: 'Ari', q: `Ari tells you, kindly and clearly, that they need tonight to themselves.`,
     o: [
       ['s', `I say sure, then spend the evening certain Ari is pulling away from me.`, `"Needing space means needing less of me."`],
       ['a', `I tell Ari they always do this and I'm tired of being pushed out.`, `Being left out is the thing I can't stand, so I get loud before I can feel it.`],
-      ['q', `I ask Ari if I can be in the same room while we each do our own thing.`, `Hearing "not tonight" without taking it as a verdict.`] ],
-    them: `Ari's battery is low, and time alone is how they refill. They asked because they want to come back to you with something left.` },
+      ['q', `I say okay, and ask if I can at least sit in the same room.`, `Hearing "not tonight" without taking it as a verdict.`] ],
+    them: `Ari's energy might be low, and time alone could be how they refill. Saying it clearly may be them trying to come back to you with something left.` },
   { n: 'Noor', q: `Noor tells you they'd like to stop calling you "babe" and find a name that belongs only to the two of you, because they want a language that's just yours.`,
     o: [
       ['s', `I say that sounds nice, then wonder privately if Noor is being a bit odd.`, `"If I don't understand it, it must be strange." Not getting something can feel like being on the outside of it.`],
       ['a', `I tell Noor that babe is fine and the made-up names are a bit much.`, `Something new that I don't understand feels like pressure, so I push it away.`],
-      ['q', `I ask Noor what kind of name they have in mind, and what it would mean to them.`, `Staying curious about something you don't understand yet.`] ],
-    them: `Noor wants words that belong only to the two of you. "Babe" could be anyone's, and they'd like you to have a name nobody else has ever been called.` },
+      ['q', `I say I'm not sure I get it, and ask Noor what kind of name they're picturing.`, `Staying curious about something you don't understand yet.`] ],
+    them: `Noor might want words that belong only to the two of you, since "babe" could be anyone's. A name nobody else has ever been called could be the whole point.` },
   { n: 'Leo', q: `Leo says something that touches you and aches a bit, like "I wish we'd met sooner."`,
     o: [
       ['s', `I decide the relationship will always carry a bit of sadness.`, `"If there's an ache, I must have put it there."`],
       ['a', `I tell Leo not to spoil a nice moment by getting dramatic.`, `Sadness near me feels like my fault, so I shut it down.`],
-      ['q', `I ask Leo what came up for them just then.`, `Staying put while someone shows you something soft, and treating the ache as part of being human, not as proof something is wrong.`] ],
-    them: `The ache is part of how Leo loves. They weren't pointing at a problem. They were telling you this matters.` },
+      ['q', `I ask Leo what made them say that.`, `Staying put while someone shows you something soft, and treating the ache as part of being human, not as proof something is wrong.`] ],
+    them: `The ache might be part of how Leo loves. They may not be pointing at a problem at all, just telling you this matters.` },
   { n: 'Dani', q: `Dani is moved to tears while telling you how much they love you.`,
     o: [
       ['s', `I take the tears as a sign this relationship will always be a bit sad, and I feel guilty that I can't give back as much as they're giving.`, `"I owe them a feeling I'm not sure I have."`],
       ['a', `I tell Dani they're being a lot and to take a breath.`, `Big feeling makes me want to leave the room, and "a lot" is the exit.`],
-      ['q', `I ask Dani if they'd like me to say something, or just stay with them.`, `Not rushing to fix it, and letting two feelings sit together. People can feel both at once.`] ],
-    them: `Dani isn't asking for anything back. It has been building for a while and finally found somewhere to land. It felt risky to say out loud.` },
+      ['q', `I say "I'm not sure what to say" and ask if they want me to just stay here.`, `Not rushing to fix it, and letting two feelings sit together. People can feel both at once.`] ],
+    them: `Dani might not be asking for anything back. It could have been building for a while and finally found somewhere to land, and saying it out loud may have felt risky.` },
   { n: 'Kai', q: `You're telling Kai about your terrible meeting. They scroll their phone and say "mm" every few minutes.`,
     o: [
       ['s', `I stop talking and decide Kai doesn't care how my day went.`, `"I'm not interesting enough to hold their attention."`],
       ['a', `I tell Kai to put the phone down and listen.`, `Feeling unheard is lonely, and the loneliness comes out sharp.`],
-      ['q', `I ask Kai if now is a good time, or if I should tell them later.`, `Risking that "later" is the answer.`] ],
-    them: `Kai's day was heavy, and scrolling is how their brain winds down. Half-listening is the most they have tonight, and they still want you next to them.` },
+      ['q', `I ask Kai if now's a bad time, because I can tell them later.`, `Risking that "later" is the answer.`] ],
+    them: `Kai's day may have been heavy, and scrolling could be how their brain winds down. Half-listening might be what they have left tonight, and they could still want you next to them.` },
   { n: 'Sam', q: `Sam says "I'm fine." Their face says something else.`,
     o: [
       ['s', `I say okay, then spend the evening convinced Sam is hiding something from me.`, `"I probably did something, and I'll find out later."`],
       ['a', `I tell Sam to stop pretending and say what's wrong.`, `Being kept out of the loop feels like being shut out.`],
-      ['q', `I ask Sam if they'd like company or some space.`, `Being able to hear either answer.`] ],
-    them: `Sam's day has been long, and "fine" is the shortest sentence they had left. They may not know yet what's wrong, and they're hoping you'll stay close without needing an explanation.` }
+      ['q', `I ask Sam if they want company or if they'd rather be left alone.`, `Being able to hear either answer.`] ],
+    them: `Sam's day may have been long, and "fine" could be the shortest sentence they had left. They might not know yet what's wrong, and may be hoping you'll stay close without needing an explanation.` }
 ];
 
 const PARTNERS_MORE = [
@@ -155,56 +156,56 @@ const PARTNERS_MORE = [
     o: [
       ['s', `I decide I'm too much, and I start asking for less.`, `"If my needs are a burden, I'll make them smaller."`],
       ['a', `I tell Soo that wanting to feel close first is normal, and the problem is theirs.`, `Being called rigid stings, so I hit back first.`],
-      ['q', `I ask Soo which part feels like a rule, and what would make closeness feel easy for them.`, `Hearing how my need feels from the other side, without taking it as proof I'm too much.`] ],
-    them: `For Soo, closeness comes through touch first and words after. A talk beforehand feels like an exam they might fail. They aren't rejecting you. They're afraid of getting it wrong.` },
+      ['q', `I ask Soo what feels like the rule part, and what would make it easier for them.`, `Hearing how my need feels from the other side, without taking it as proof I'm too much.`] ],
+    them: `For Soo, closeness might come through touch first and words after, so a talk beforehand could feel like an exam they might fail. They may not be rejecting you at all, just afraid of getting it wrong.` },
   { n: 'Eli', q: `After a hard talk, Eli says, "I need some time to think." They don't say about what.`,
     o: [
       ['s', `I decide Eli is working out how to leave.`, `"When people need to think, it's about whether to stay."`],
       ['a', `I tell Eli to say what they're thinking now, because I can't wait.`, `Waiting without knowing is the hardest part, so I try to make it stop.`],
-      ['q', `I ask Eli when they'd like to pick it up again, and if there's anything I can do meanwhile.`, `Waiting without an answer, and trusting that "time to think" isn't a goodbye.`] ],
-    them: `Eli works things out alone before they can say them. They aren't deciding whether to stay. They're looking for the right words so they don't say something that hurts you.` },
+      ['q', `I ask Eli when they think they'll be ready to talk, and if there's anything I can do till then.`, `Waiting without an answer, and trusting that "time to think" isn't a goodbye.`] ],
+    them: `Eli might need to work things out alone before they can say them. It may not be about whether to stay at all. They could be looking for the right words so they don't say something that hurts you.` },
   { n: 'Jo', q: `You've been seeing Jo for a few months. Jo says they love spending time with you, but has never said what the two of you are.`,
     o: [
       ['s', `I decide I'm someone Jo keeps around until something better comes along.`, `"I'm not someone people choose."`],
       ['a', `I tell Jo to make up their mind, because I'm not waiting forever.`, `Not knowing where I stand feels unsafe, so I push for an answer.`],
-      ['q', `I ask Jo what they'd call this, and tell them what I'd like it to be.`, `Saying what you want before you know whether they want the same thing.`] ],
-    them: `Jo does love being with you. Putting a name on it feels big to them, and they've been putting it off. They'd want to know it's been weighing on you.` },
+      ['q', `I ask Jo what we are, and tell them what I'm hoping for.`, `Saying what you want before you know whether they want the same thing.`] ],
+    them: `Jo might love being with you and still find that putting a name on it feels big, so they've been putting it off. They could want to know it's been weighing on you.` },
   { n: 'Mae', q: `Mae keeps encouraging you to build your own world: your hobbies, your friends, your own plans. They've stopped filling every day with you, and they check in less than they used to.`,
     o: [
       ['s', `I go along with it and decide Mae doesn't need me as much anymore.`, `"If they wanted me around, they'd make the time."`],
       ['a', `I tell Mae that a partner is supposed to show up, not push me out the door.`, `Feeling alone turns into feeling pushed away, and that comes out as a charge.`],
-      ['q', `I tell Mae I've been feeling alone lately, and ask what they're hoping I'll build for myself.`, `Saying "I feel alone" without it sounding like "take it all back."`] ],
-    them: `Mae thinks the most loving thing is to treat you as a whole person with your own life, not someone to be managed. Stepping back is how they show trust and respect. They didn't realise it feels like being left.` },
+      ['q', `I tell Mae I've been feeling a bit alone, and ask what they're hoping I'll build for myself.`, `Saying "I feel alone" without it sounding like "take it all back."`] ],
+    them: `Mae might think the most loving thing is to treat you as a whole person with your own life, and stepping back could be how they show trust. They may not have realised it feels like being left.` },
   { n: 'Dev', q: `You have your ways: brushing your teeth before a kiss, a set day for certain things. Dev has started joking that it feels like a rulebook.`,
     o: [
       ['s', `I stop joking back and decide Dev finds the way I am a bit much.`, `"If my habits bother them, so does the rest of me."`],
       ['a', `I tell Dev these things matter to me and that's just how I am.`, `A habit feels like part of who I am, so a joke about it feels like a verdict on me.`],
-      ['q', `I tell Dev I do these things because I want to show up well for them, and ask what would feel good to them.`, `Telling apart what I need (to show up well for them) from the routine I built around it.`] ],
-    them: `Dev loves that you care. The habits aren't the problem. When a routine can't bend, it starts to feel like a test they might fail, not like care.` },
+      ['q', `I tell Dev I do those things because I want to show up well for them, and ask what would feel nice for them.`, `Telling apart what I need (to show up well for them) from the routine I built around it.`] ],
+    them: `Dev might love that you care, and the habits may not be the problem. When a routine can't bend, it could start to feel like a test they might fail, instead of like care.` },
   { n: 'Taj', q: `You wanted to talk through your day with Taj and feel close that way. Instead, Taj pulls you into a long hug and puts on your favourite music.`,
     o: [
       ['s', `I go along with it and decide Taj doesn't want to hear about my day.`, `"They'd rather skip the talking than hear me."`],
       ['a', `I tell Taj that's not what I asked for.`, `I needed one kind of closeness, and getting a different kind felt like being missed.`],
-      ['q', `I ask Taj what the hug was saying for them, and tell them what would help me feel close too.`, `Seeing that closeness comes in more than one shape, and saying which one I'm missing tonight.`] ],
-    them: `For Taj, a hug and your favourite music are what closeness feels like. They weren't skipping you. They were offering the closest thing they know.` },
+      ['q', `I ask Taj what the hug was about, and say I'd still love to talk about my day.`, `Seeing that closeness comes in more than one shape, and saying which one I'm missing tonight.`] ],
+    them: `For Taj, a hug and your favourite music might be what closeness feels like. They could have been offering the closest thing they know, not skipping you.` },
   { n: 'Sol', q: `You have a surprise in mind for Sol's birthday, but Sol has never said they like surprises.`,
     o: [
       ['s', `I keep the idea to myself and decide Sol wouldn't want it.`, `"If they wanted it, they'd have said."`],
       ['a', `I tell Sol they never say what they want, so how am I supposed to know?`, `Wanting to give something and not knowing how comes out as a complaint.`],
-      ['q', `I ask Sol what a good birthday feels like for them, and add one small surprise anyway.`, `Offering love without waiting for a green light, and being fine if it lands softly.`] ],
-    them: `Sol doesn't say what they want because they've learned not to expect it. A small surprise from you would have meant more than they'd have known how to say.` },
+      ['q', `I ask Sol what a good birthday looks like for them, and maybe add one small surprise anyway.`, `Offering love without waiting for a green light, and being fine if it lands softly.`] ],
+    them: `Sol might not say what they want because they've learned not to expect it, and a small surprise could mean more than they'd know how to say. Or they may truly prefer quiet. Asking would tell you.` },
   { n: 'Remy', q: `Remy keeps asking you things: what you were like as a kid, what you really think but never say. Then Remy says, "You might feel strange being looked at this closely. I don't think many people have."`,
     o: [
       ['s', `I decide Remy is studying me, looking for what's wrong with me.`, `"If they look closely enough, they'll find the problem."`],
       ['a', `I tell Remy to stop interrogating me and just let me be.`, `Being looked at this closely feels like a test, so I close the door first.`],
-      ['q', `I tell Remy it does feel strange, and ask what they see when they look.`, `Staying in the room while it still feels strange to be seen.`] ],
-    them: `Remy isn't collecting evidence. The questions are Remy making room, so all of you has somewhere to land. They said it out loud because they noticed the strangeness and didn't want you facing it alone.` },
+      ['q', `I say it does feel weird, and ask what Remy sees when they look.`, `Staying in the room while it still feels strange to be seen.`] ],
+    them: `Remy might not be collecting anything. The questions could be them making room so all of you has somewhere to land, and saying it out loud may be so you wouldn't face the strangeness alone.` },
   { n: 'Cass', q: `For a few weeks there's been a flat, hollow feeling whenever you're with Cass. Cass hasn't done anything. Nothing is wrong. It just feels like something is missing.`,
     o: [
       ['s', `I decide Cass must not be the right person, or I wouldn't feel like this.`, `"If this were right, it wouldn't feel empty."`],
       ['a', `I tell Cass something is missing between us, and I think it's them.`, `A feeling with no name needs somewhere to land, and Cass is the closest place.`],
-      ['q', `I tell Cass I've been feeling hollow, and ask if we can work out when it started.`, `Not handing the feeling to the person nearest, and not ruling out that it's about them either.`] ],
-    them: `Cass hasn't changed. They'd much rather hear "I feel empty and I don't know why" than find out you quietly decided the emptiness was them.` }
+      ['q', `I tell Cass I've been feeling kind of empty lately, and ask if we can figure out when it started.`, `Not handing the feeling to the person nearest, and not ruling out that it's about them either.`] ],
+    them: `Cass may not have changed at all. They might much rather hear "I feel empty and I don't know why" than find out you quietly decided the emptiness was them.` }
 ];
 
 const FRIENDS = [
@@ -213,49 +214,49 @@ const FRIENDS = [
       ['s', `I turn it over in my head and start to feel Jun doesn't care.`, `"I'm their backup plan."`],
       ['a', `I tell Jun this keeps happening and it isn't okay.`, `My time matters, and I'm tired of not being sure it matters to them.`],
       ['q', `I ask Jun what's been going on lately.`, `Caring more about the answer than about being right.`] ],
-    them: `Jun looked forward to this dinner all week and watched their energy run out anyway. Cancelling feels worse to them than being cancelled on, and they haven't found the words for how tired they are.` },
+    them: `Jun might have looked forward to this dinner all week and watched their energy run out anyway. Cancelling could feel worse to them than being cancelled on, and they may not have found the words for how tired they are.` },
   { n: 'Theo', q: `You've organised the last ten times you and Theo have met up.`,
     o: [
       ['s', `I keep planning and quietly decide Theo only turns up because I do the work.`, `"If I stopped, we'd drift. I must want this more than they do."`],
       ['a', `I tell Theo I'm tired of always being the one who plans.`, `Doing it all makes me feel not needed as a person.`],
-      ['q', `I ask Theo if they'd like to pick the next one.`, `Being willing to see what happens if you stop.`] ],
-    them: `Theo assumes you enjoy planning, or worries they'll pick something wrong and let you down.` },
+      ['q', `I ask Theo if they want to pick the next one.`, `Being willing to see what happens if you stop.`] ],
+    them: `Theo might assume you enjoy planning, or worry they'll pick something wrong and let you down. They could be waiting for you to hand them the job.` },
   { n: 'Lena', q: `You tell Lena you got the job. She replies "congrats!!" and nothing else.`,
     o: [
       ['s', `I wonder if Lena is jealous and not saying so, and I wish I hadn't shared.`, `"Good news makes people pull away from me. I probably sounded like I was bragging."`],
       ['a', `I tell Lena I expected more than a one-liner.`, `I wanted my good news to be met, and it wasn't.`],
-      ['q', `I ask Lena if she'd like to celebrate properly this week.`, `Asking for the thing you wanted after getting less.`] ],
-    them: `Big news makes Lena a little shy, and she's busy. She's thrilled, and "congrats!!" was the fastest way to say it. She meant to reply properly later.` },
+      ['q', `I ask Lena if she wants to celebrate properly this week.`, `Asking for the thing you wanted after getting less.`] ],
+    them: `Big news might make Lena a little shy, and she could be busy. "congrats!!" may have been the fastest way to say she's thrilled, with a proper reply planned for later.` },
   { n: 'Bea', q: `You invited Bea to your housewarming and said, "No pressure, come if you can." She didn't come.`,
     o: [
       ['s', `I say it's fine, and decide Bea didn't care enough to show up.`, `"I'm hard to show up for."`],
       ['a', `I tell Bea I can't believe she didn't come.`, `I wanted her there and couldn't say so, so I'm saying it as blame.`],
-      ['q', `I tell Bea I'd hoped she would come, and ask what happened.`, `Saying the thing you softened when you invited her.`] ],
-    them: `Bea took you at your word. She had a hard week, and she has been quietly worried she let you down.` },
+      ['q', `I tell Bea I'd hoped she'd come, and ask what happened.`, `Saying the thing you softened when you invited her.`] ],
+    them: `Bea might have taken you at your word. She could have had a hard week, and she may be quietly worried she let you down.` },
   { n: 'Hana', q: `Hana had a baby, and since then you hear from her about once a month.`,
     o: [
       ['s', `I stop reaching out and decide Hana has moved on without me.`, `"I don't fit into her new life."`],
       ['a', `I tell Hana she's become a stranger since the baby.`, `Missing someone turns into blaming them.`],
-      ['q', `I ask Hana what kind of catching up would work for her these days.`, `Letting go of the old shape of the friendship.`] ],
-    them: `Hana's days come in small pieces. She thinks about you often and keeps not having the hour to write you a proper message.` },
+      ['q', `I ask Hana what kind of catching up works for her these days.`, `Letting go of the old shape of the friendship.`] ],
+    them: `Hana's days might come in small pieces. She could be thinking about you often and just not finding the hour to write a proper message.` },
   { n: 'Idris', q: `You told Idris something private. He told his partner.`,
     o: [
       ['s', `I say nothing and decide I can't tell Idris anything again.`, `"I shouldn't have said it. I always overshare."`],
       ['a', `I tell Idris he broke my trust.`, `Feeling exposed is unsafe, and anger feels like armour.`],
-      ['q', `I tell Idris what I'd like to stay between us, and ask how he thinks about sharing things with his partner.`, `Saying out loud a rule you assumed was obvious.`] ],
-    them: `His partner is a part of his life, so telling her felt like thinking out loud. He would never have wanted to hurt you.` },
+      ['q', `I tell Idris I'd rather that stayed between us, and ask how he thinks about sharing stuff with his partner.`, `Saying out loud a rule you assumed was obvious.`] ],
+    them: `Idris might see his partner as part of his own life, so telling her felt like thinking out loud. He may not have realised you meant it as private. If he did know, that's worth saying out loud too.` },
   { n: 'Pia', q: `You wanted to vent. Pia answered with a five-step plan.`,
     o: [
       ['s', `I nod, and decide Pia thinks I can't manage on my own.`, `"I'm a problem to fix, not a person to listen to."`],
       ['a', `I tell Pia I didn't ask for advice.`, `I wanted to be held and got handed a to-do list.`],
-      ['q', `I tell Pia I mostly wanted to vent first, and ask if we can get to the plan after.`, `Asking for what you need while it's still raw.`] ],
-    them: `To Pia, caring means helping. Watching you struggle without fixing it feels unbearable to them.` },
+      ['q', `I tell Pia I mostly wanted to vent first, and ask if we can do the plan after.`, `Asking for what you need while it's still raw.`] ],
+    them: `To Pia, caring might mean helping, and watching you struggle without fixing it could feel unbearable to them.` },
   { n: 'Wen', q: `Wen says, "We should hang out soon!" Six months go by.`,
     o: [
       ['s', `I decide Wen never meant it.`, `"I'm not worth making a plan for."`],
       ['a', `I tell Wen that people who say "soon" and don't mean it are annoying.`, `I got hopeful and let down again, and it's easier to be irritated than sad.`],
       ['q', `I ask Wen if either of two dates works for them.`, `Turning "soon" into a real day, and being fine if it doesn't land.`] ],
-    them: `Wen meant it every time. Nobody picked a date, and the longer it goes, the more awkward it feels to bring it up.` }
+    them: `Wen might have meant it every time. If nobody picked a date, the longer it goes the more awkward it can feel to bring up.` }
 ];
 
 const SUMMARY = { s: 'Went quiet and built a story', a: 'Said it hot', q: 'Asked' };
@@ -401,7 +402,7 @@ function submit() {
   $('submit').classList.add('hidden');
   $('youLabel').textContent = type === 'q' ? 'What it takes' : 'What was going on in you';
   $('you').textContent = picked[2];
-  $('whoLabel').textContent = `Inside ${m.n}'s universe`;
+  $('whoLabel').textContent = `One way it could be inside ${m.n}'s universe`;
   $('them').textContent = m.them;
   $('reveal').classList.remove('hidden');
   applyOutcome(type);
