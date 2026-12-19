@@ -66,16 +66,37 @@
   .row.s .track i { background: var(--ice); }
   .row.a .track i { background: var(--rose); }
   .foot { margin-top: 44px; border-top: 1px solid var(--faint); padding-top: 14px; font-family: var(--mono); font-size: 10px; letter-spacing: .08em; line-height: 1.7; color: var(--dim); opacity: .75; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .3; transform: scale(.65); } }
+  @keyframes tick { to { transform: translateX(-50%); } }
+  @keyframes grain { 0% { transform: translate(0, 0); } 20% { transform: translate(-37px, 22px); } 40% { transform: translate(29px, -41px); } 60% { transform: translate(-18px, -27px); } 80% { transform: translate(41px, 35px); } 100% { transform: translate(0, 0); } }
+  .sky { transform: translate3d(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -9px - var(--sy, 0) * 1px), 0) scale(1.08); will-change: transform; }
+  .grain { position: fixed; inset: -80px; z-index: 40; pointer-events: none; opacity: .09; mix-blend-mode: screen; background-size: 128px 128px; animation: grain .5s steps(1) infinite; }
+  .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--amber); margin-right: 9px; vertical-align: 1px; animation: pulse 1.8s ease-in-out infinite; }
+  .ticker { overflow: hidden; white-space: nowrap; border-bottom: 1px solid var(--faint); padding: 9px 0; margin-top: 0; }
+  .ticker div { display: inline-block; animation: tick 70s linear infinite; will-change: transform; }
+  .hud { display: flex; justify-content: space-between; gap: 12px; padding: 7px 12px 8px; border-top: 1px solid var(--faint); font-size: 9.5px; }
+  .card:not(.hidden) { animation: rise .8s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .opt { animation: rise .65s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 110ms + 250ms); }
+  .reveal > * { animation: rise .75s cubic-bezier(.2, .7, .2, 1) backwards; }
+  #reveal .them { animation-delay: .35s; }
+  #reveal #lookAgain, #reveal #next { animation-delay: .7s; }
+  .w { display: inline-block; animation: rise .7s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--w, 0) * 32ms); }
+  .btn::after { display: inline-block; transition: transform .3s cubic-bezier(.2, .7, .2, 1); white-space: pre; }
+  .btn:hover:not(:disabled)::after { transform: translateX(6px); }
+  .opt { transition: border-color .35s ease, background .35s ease, opacity .5s ease; }
+  .bar i { transition: width .9s cubic-bezier(.2, .7, .2, 1); }
   :focus-visible { outline: 1px solid var(--amber); outline-offset: 4px; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
-<div class="sky"></div><div class="veil"></div>
+<div class="sky"></div><div class="veil"></div><div class="grain" id="grain" aria-hidden="true"></div>
 <main>
-  <div class="top"><span class="logo">fall into their orbit</span><span class="label" id="count"></span></div>
+  <div class="top"><span class="logo">fall into their orbit</span><span class="label"><i class="dot"></i><span id="count"></span> · <span id="clock">00:00</span></span></div>
+  <div class="ticker label" aria-hidden="true"><div id="tickTrack"></div></div>
 
-  <div class="stagewrap"><canvas id="stage" role="img" aria-label="Two small universes, one for you and one for the other person, each with a name."></canvas></div>
+  <div class="stagewrap"><canvas id="stage" role="img" aria-label="Two small universes, one for you and one for the other person, each with a name."></canvas><div class="hud label" aria-hidden="true"><span id="hudL"></span><span id="hudM"></span><span id="hudR"></span></div></div>
 
   <section id="intro" class="card">
     <p class="quote"><mark>People underestimate how much of being loved is actually the experience of being accurately perceived.</mark> Not admired but perceived. There's difference between someone thinking beautifully of you and them seeing you clearly enough to appreciate what is actually beautiful about you.</p>
@@ -286,6 +307,40 @@ function show(id) { ['intro', 'quiz', 'between', 'end'].forEach((s) => $(s).clas
 // --- the stage: two universes, drawn from real NASA imagery ---------------
 const cv = $('stage'), c = cv.getContext('2d');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// --- small motion helpers --------------------------------------------------
+const GL = 'ABCDEFGHJKLMNOPQRSTUVWXYZ0123456789/+';
+function scr(txt, p) {
+  const n = Math.floor(txt.length * p); let o = txt.slice(0, n);
+  for (let i = n; i < txt.length; i++) o += /[A-Za-z0-9]/.test(txt[i]) ? GL[(Math.random() * GL.length) | 0] : txt[i];
+  return o;
+}
+function scrambleEl(el, text, ms = 650) {
+  el.setAttribute('aria-label', text);
+  if (el._sc) cancelAnimationFrame(el._sc);
+  if (reduce) { el.textContent = text; return; }
+  const t0 = performance.now();
+  const step = () => { const p = Math.min(1, (performance.now() - t0) / ms); el.textContent = p < 1 ? scr(text, p) : text; if (p < 1) el._sc = requestAnimationFrame(step); };
+  step();
+}
+function words(el, text) {
+  el.textContent = ''; el.setAttribute('aria-label', text);
+  text.split(' ').forEach((w, i) => { const s = document.createElement('span'); s.className = 'w'; s.style.setProperty('--w', Math.min(i, 40)); s.textContent = w; s.setAttribute('aria-hidden', 'true'); el.appendChild(s); el.appendChild(document.createTextNode(' ')); });
+}
+const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+addEventListener('pointermove', (e) => { pointer.tx = e.clientX / innerWidth * 2 - 1; pointer.ty = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+(() => { // film grain tile
+  const g = document.createElement('canvas'); g.width = g.height = 128; const x = g.getContext('2d'), im = x.createImageData(128, 128);
+  for (let i = 0; i < im.data.length; i += 4) { const v = Math.random() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = Math.random() * 255; }
+  x.putImageData(im, 0, 0); document.getElementById('grain').style.backgroundImage = `url(${g.toDataURL()})`;
+})();
+(() => { // ticker and clock
+  const unit = 'Not admired but perceived \u2727 Everyone is their own universe \u2727 Ask first \u2727 ';
+  document.getElementById('tickTrack').textContent = unit.repeat(8).toUpperCase();
+  const t0 = Date.now(), clk = document.getElementById('clock');
+  const tick = () => { const s = Math.floor((Date.now() - t0) / 1000); clk.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+  setInterval(tick, 1000);
+})();
 let SW = 0, SH = 0, DPR = 1;
 const MONO = '"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace';
 const AMBER = '230,185,138', ICE = '169,191,232';
@@ -295,7 +350,7 @@ const cur = { gap: 3.1, weave: 0, crackYou: 0, crackThem: 0, focus: 1 };
 const THEM_WORLDS = ['mars', 'venus', 'jupiter', 'saturn', 'neptune', 'pluto'];
 const GLOW = { mars: '230,140,100', venus: '240,200,140', jupiter: '230,190,150', saturn: '235,215,160', neptune: '110,150,255', pluto: '210,190,170' };
 const worldOf = (name) => { let h = 0; for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return THEM_WORLDS[h % THEM_WORLDS.length]; };
-let themWorld = 'venus';
+let themWorld = 'venus', prevWorld = null, themSwap = 1, nameT0 = 0, lastT = 0;
 
 // textures
 const TEX = {};
@@ -315,7 +370,7 @@ const sky = new Image(); sky.src = 'img/stars.jpg';
 // a sphere is rendered per pixel from an equirectangular map, with a lit side and a dark limb
 const L = (() => { const v = [-.55, -.42, .72], n = Math.hypot(...v); return v.map((q) => q / n); })();
 function makeSphere() { return { cv: document.createElement('canvas'), tiny: document.createElement('canvas'), D: 0 }; }
-const sphereThem = makeSphere();
+const sphereThem = makeSphere(), spherePrev = makeSphere();
 function prepSphere(S, Rpx) {
   const D = Math.max(8, Math.ceil(Rpx * 2)), M = Math.ceil(Rpx * .45), C = D + 2 * M;
   S.D = C; S.core = D; S.cv.width = S.cv.height = C;
@@ -351,12 +406,17 @@ function paintSphere(S, key, rot) {
 function size() {
   const r = cv.getBoundingClientRect(); DPR = Math.min(devicePixelRatio || 1, 2); SW = r.width; SH = r.height;
   cv.width = SW * DPR; cv.height = SH * DPR; c.setTransform(DPR, 0, 0, DPR, 0, 0);
-  const R = Math.min(SW * .15, SH * .27); prepSphere(sphereThem, R * DPR);
+  const R = Math.min(SW * .15, SH * .27); prepSphere(sphereThem, R * DPR); prepSphere(spherePrev, R * DPR);
 }
 addEventListener('resize', size);
 
 function setScene(o) { Object.assign(tgt, { gap: 3.1, weave: 0, crackYou: 0, crackThem: 0, focus: 1 }, o); if (reduce) Object.assign(cur, tgt); }
-function neutral(name, focus = 1) { names.them = name; themWorld = worldOf(name); loadTex(themWorld); setScene({ focus }); Object.assign(cur, tgt); }
+function neutral(name, focus = 1, snap = false) {
+  const w = worldOf(name);
+  if (w !== themWorld && !snap) { prevWorld = themWorld; themSwap = reduce ? 1 : 0; }
+  names.them = name; themWorld = w; nameT0 = performance.now() / 1000; loadTex(w);
+  setScene({ focus }); if (snap || reduce) Object.assign(cur, tgt);
+}
 function applyOutcome(type) {
   if (type === 'q') setScene({ gap: 2.45, weave: 1 });
   else if (type === 's') setScene({ gap: 4.1, crackYou: 1 });
@@ -372,9 +432,11 @@ function body(S, key, x, y, R, rot, crack, blur, t, seed) {
   c.imageSmoothingEnabled = true;
   const RW = R * 2 * S.D / S.core;
   if (blur > .04) {
-    const s = Math.max(8, Math.round(S.D * (1 - .84 * blur))); S.tiny.width = S.tiny.height = s;
-    const tx = S.tiny.getContext('2d'); tx.clearRect(0, 0, s, s); tx.drawImage(S.cv, 0, 0, s, s);
-    c.drawImage(S.tiny, x - RW / 2, y - RW / 2, RW, RW);
+    // out of focus is a mosaic that resolves into the planet
+    const sz = Math.max(5, Math.round(S.D / (1 + blur * blur * 12)));
+    S.tiny.width = S.tiny.height = sz;
+    const tx = S.tiny.getContext('2d'); tx.clearRect(0, 0, sz, sz); tx.drawImage(S.cv, 0, 0, sz, sz);
+    c.imageSmoothingEnabled = false; c.drawImage(S.tiny, x - RW / 2, y - RW / 2, RW, RW); c.imageSmoothingEnabled = true;
   } else c.drawImage(S.cv, x - RW / 2, y - RW / 2, RW, RW);
   drawCrack(x, y, R, crack, t, seed);
 }
@@ -421,32 +483,53 @@ function braid(xa, xb, cy, R, amt, t) {
     });
   });
 }
+const hud = { l: '', m: '', r: '' };
+function setHud(id, k, v) { if (hud[k] !== v) { hud[k] = v; document.getElementById(id).textContent = v; } }
+function drawSky(scale, alpha, par, drift, t) {
+  if (!(sky.complete && sky.naturalWidth)) return;
+  const sc = Math.max(SW / sky.naturalWidth, SH / sky.naturalHeight) * scale, w = sky.naturalWidth * sc, h = sky.naturalHeight * sc, span = w - SW;
+  const off = span / 2 + Math.sin(t * drift) * span * .3 + pointer.x * par;
+  c.globalAlpha = alpha; c.drawImage(sky, -off, -(h - SH) / 2 + pointer.y * par * .5 + Math.sin(t * drift * 1.7) * 5, w, h); c.globalAlpha = 1;
+}
 function frame(ms) {
-  const t = reduce ? 0 : ms / 1000;
-  ['gap', 'weave', 'crackYou', 'crackThem', 'focus'].forEach((k) => { cur[k] += (tgt[k] - cur[k]) * (reduce ? 1 : .035); });
+  const now = ms / 1000, t = reduce ? 0 : now;
+  const dt = Math.min(.05, Math.max(0, now - lastT)); lastT = now;
+  const k = reduce ? 1 : 1 - Math.exp(-dt * 2.2), kp = reduce ? 0 : 1 - Math.exp(-dt * 3);
+  ['gap', 'weave', 'crackYou', 'crackThem', 'focus'].forEach((q) => { cur[q] += (tgt[q] - cur[q]) * k; });
+  if (themSwap < 1) themSwap = Math.min(1, themSwap + dt * 1.3);
+  pointer.x += (pointer.tx - pointer.x) * kp; pointer.y += (pointer.ty - pointer.y) * kp;
+  const rs = document.documentElement.style; rs.setProperty('--px', pointer.x.toFixed(3)); rs.setProperty('--py', pointer.y.toFixed(3)); rs.setProperty('--sy', (scrollY * .05).toFixed(1));
   c.fillStyle = '#05060a'; c.fillRect(0, 0, SW, SH);
-  if (sky.complete && sky.naturalWidth) {
-    const sc = Math.max(SW / sky.naturalWidth, SH / sky.naturalHeight) * 1.5, w = sky.naturalWidth * sc, h = sky.naturalHeight * sc;
-    c.globalAlpha = .85; c.drawImage(sky, -((t * 2.2) % (w - SW)), -(h - SH) / 2 + Math.sin(t * .05) * 6, w, h); c.globalAlpha = 1;
-  }
+  drawSky(1.5, .6, 10, .03, t); drawSky(2.3, .5, 26, .045, t + 40);
   const vg = c.createRadialGradient(SW / 2, SH / 2, SH * .3, SW / 2, SH / 2, SW * .62); vg.addColorStop(0, 'rgba(5,6,10,0)'); vg.addColorStop(1, 'rgba(5,6,10,.7)'); c.fillStyle = vg; c.fillRect(0, 0, SW, SH);
-  const R = Math.min(SW * .15, SH * .27), cy = SH * .46, half = R * cur.gap / 2;
-  const xa = SW / 2 - half, xb = SW / 2 + half;
+  const R = Math.min(SW * .15, SH * .27), half = R * cur.gap / 2;
+  // the two worlds sway around the point between them, as if in orbit
+  const cx = SW / 2 + pointer.x * 3, cy = SH * .46 + Math.sin(t * .5) * 3 + pointer.y * 2;
+  const ang = Math.sin(t * .27) * .15 + Math.sin(t * .11 + 1) * .06, ca = Math.cos(ang), sa = Math.sin(ang);
+  const xa = cx - half * ca - pointer.x * 3, ya = cy - half * sa + Math.sin(t * .7) * 3;
+  const xb = cx + half * ca + pointer.x * 5, yb = cy + half * sa + Math.sin(t * .6 + 1) * 3;
   // a measuring line between the two, which gives way to the thread when you ask
+  c.save(); c.translate(cx, cy); c.rotate(ang);
   const line = 1 - cur.weave;
   if (line > .02) {
     c.strokeStyle = `rgba(236,232,223,${.32 * line})`; c.lineWidth = 1; c.setLineDash([2, 5]);
-    c.beginPath(); c.moveTo(xa + R * 1.25, cy); c.lineTo(xb - R * 1.25, cy); c.stroke(); c.setLineDash([]);
-    [xa + R * 1.25, xb - R * 1.25].forEach((tx) => { c.beginPath(); c.moveTo(tx, cy - 5); c.lineTo(tx, cy + 5); c.stroke(); });
+    c.beginPath(); c.moveTo(-half + R * 1.25, 0); c.lineTo(half - R * 1.25, 0); c.stroke(); c.setLineDash([]);
+    [-half + R * 1.25, half - R * 1.25].forEach((tx) => { c.beginPath(); c.moveTo(tx, -5); c.lineTo(tx, 5); c.stroke(); });
   }
-  braid(xa, xb, cy, R, cur.weave, t);
-  const bobA = Math.sin(t * .7) * 3, bobB = Math.sin(t * .6 + 1) * 3;
-  bodyPhoto(xa, cy + bobA, R, cur.crackYou, t);
-  label(names.you, xa, cy + R + 26, `rgba(${AMBER},.95)`);
-  c.save(); c.globalAlpha = .25 + .75 * cur.focus;
-  body(sphereThem, themWorld, xb, cy + bobB, R, t * .045 + 2.7, cur.crackThem, 1 - cur.focus, t, 11);
+  braid(-half, half, 0, R, cur.weave, t);
   c.restore();
-  label(names.them, xb, cy + R + 26, `rgba(${ICE},${.35 + .6 * cur.focus})`);
+  bodyPhoto(xa, ya, R, cur.crackYou, t);
+  label(names.you, xa, ya + R + 26, `rgba(${AMBER},.95)`);
+  // their world: a new one drifts in while the last recedes
+  const e = themSwap * themSwap * (3 - 2 * themSwap), fa = .4 + .6 * cur.focus, blur = 1 - cur.focus;
+  if (e < 1 && prevWorld) {
+    c.save(); c.globalAlpha = fa * (1 - e); body(spherePrev, prevWorld, xb - e * 34, yb, R * (1 - .22 * e), t * .045 + 1.3, 0, blur + .5 * e, t, 5); c.restore();
+  }
+  c.save(); c.globalAlpha = fa * (e < 1 && prevWorld ? e : 1);
+  const sc2 = prevWorld ? .78 + .22 * e : 1;
+  body(sphereThem, themWorld, xb + (1 - e) * 40 * (prevWorld ? 1 : 0), yb, R * sc2, t * .045 + 2.7, cur.crackThem, blur, t, 11);
+  c.restore();
+  label(scr(names.them, reduce ? 1 : Math.min(1, (now - nameT0) / .8)), xb, yb + R + 26, `rgba(${ICE},${.35 + .6 * cur.focus})`);
   // the frame: tight around you at first, widening to take them in
   const narrow = Math.min(SW - 24, R * 3.4), wide = SW - 24;
   const fw = narrow + (wide - narrow) * cur.focus, fx = xa + (SW / 2 - xa) * cur.focus;
@@ -455,6 +538,9 @@ function frame(ms) {
   [[x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1]].forEach(([px, py, dx, dy]) => {
     c.beginPath(); c.moveTo(px + dx * K, py); c.lineTo(px, py); c.lineTo(px, py + dy * K); c.stroke();
   });
+  setHud('hudL', 'l', 'DIST ' + cur.gap.toFixed(2));
+  setHud('hudM', 'm', tgt.weave > .5 ? 'THREADED' : (tgt.crackYou > .5 || tgt.crackThem > .5) ? 'DRIFTING' : cur.focus > .5 ? 'IN VIEW' : 'SEARCHING');
+  setHud('hudR', 'r', 'FOCUS ' + String(Math.round(cur.focus * 100)).padStart(3, '0'));
   requestAnimationFrame(frame);
 }
 size(); requestAnimationFrame(frame);
@@ -480,14 +566,14 @@ function render() {
   picked = null;
   neutral(m.n, 0);
   $('againBox').classList.add('hidden'); $('lookAgain').classList.add('hidden');
-  $('step').textContent = `${ROUNDS[round]} \u00b7 ${idx + 1} of ${deck.length}`;
+  scrambleEl($('step'), `${ROUNDS[round]} \u00b7 ${idx + 1} of ${deck.length}`, 500);
   $('fill').style.width = (idx / deck.length * 100) + '%';
-  $('q').textContent = m.q;
+  words($('q'), m.q);
   $('submit').disabled = true; $('submit').classList.remove('hidden');
   $('reveal').classList.add('hidden');
   const box = $('opts'); box.textContent = ''; box.classList.remove('done');
-  shuffle(m.o).forEach((opt) => {
-    const b = document.createElement('button');
+  shuffle(m.o).forEach((opt, oi) => {
+    const b = document.createElement('button'); b.style.setProperty('--i', oi);
     b.type = 'button'; b.className = 'opt'; b.textContent = opt[1];
     b.setAttribute('aria-pressed', 'false');
     b.addEventListener('click', () => {
@@ -507,12 +593,12 @@ function submit() {
   $('opts').classList.add('done');
   $('opts').querySelectorAll('.opt').forEach((o) => { o.disabled = true; });
   $('submit').classList.add('hidden');
-  $('youLabel').textContent = type === 'q' ? 'What it takes' : 'What was going on in you';
-  $('you').textContent = picked[2];
-  $('whoLabel').textContent = `One way it could be inside ${m.n}'s universe`;
-  $('them').textContent = m.them;
+  scrambleEl($('youLabel'), type === 'q' ? 'What it takes' : 'What was going on in you', 550);
+  words($('you'), picked[2]);
+  scrambleEl($('whoLabel'), `One way it could be inside ${m.n}'s universe`, 800);
+  words($('them'), m.them);
   $('reveal').classList.remove('hidden');
-  if (m.later) { $('laterText').textContent = `Say you later found out: ${m.later}`; $('lookAgain').classList.remove('hidden'); }
+  if (m.later) { words($('laterText'), `Say you later found out: ${m.later}`); $('lookAgain').classList.remove('hidden'); }
   applyOutcome(type);
   $('next').focus({ preventScroll: true });
   $('reveal').scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
@@ -548,7 +634,7 @@ $('next').addEventListener('click', () => { idx++; if (idx >= deck.length) after
 $('moreMoments').addEventListener('click', () => { round = 1; beginRound(); });
 $('finishNow').addEventListener('click', results);
 $('again').addEventListener('click', start);
-neutral('Someone you love');
+neutral('Someone you love', 1, true);
 $('count').textContent = ALL.length + ' moments';
 </script>
 <!-- Cloudflare Web Analytics -->
