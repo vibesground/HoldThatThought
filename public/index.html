@@ -93,8 +93,8 @@
     <div class="tally" id="tally"></div>
     <p class="sub">Sometimes the story turns out to be true. Asking is how you find out, and if it keeps happening, that's worth knowing too.</p>
     <p class="sub">Being seen clearly is something we can give each other, one question at a time.</p>
-    <p class="sub">Going again gives you a different set of moments, so there are new ones waiting.</p>
-    <button class="btn alt" id="again">Go again with new moments</button>
+    <p class="sub">Going again mixes it up, so some of the moments will be new.</p>
+    <button class="btn alt" id="again">Go again</button>
   </section>
 </main>
 
@@ -131,13 +131,7 @@ const PARTNERS_FIRST = [
       ['s', `God, being with them is always a little sad. Why can't they love me while being happy? Why must they need to cry?`, `Their big feeling feels like it's mine to carry.`],
       ['a', `I tell Dani they're being a lot and to take a breath.`, `Big feeling makes me want to leave the room.`],
       ['q', `I say "I'm not sure what to say, but I'm moved by how much you feel." and ask if they want me to stay.`, `Letting two feelings sit together.`] ],
-    them: `Dani might just be a person who feels a lot, including love so overwhelming their body couldn't take it without feeling like a heart attack. It may have been building for a while, and saying it felt risky.` },
-  { n: 'Kai', q: `You're telling Kai about your terrible meeting. They scroll their phone and say "mm" now and then.`,
-    o: [
-      ['s', `I stop talking and decide Kai doesn't care.`, `"I'm not interesting enough to hold their attention."`],
-      ['a', `I tell Kai to put the phone down and listen.`, `Feeling unheard is lonely, and it comes out sharp.`],
-      ['q', `I ask Kai if now's a bad time, and I can tell them later.`, `Risking that "later" is the answer.`] ],
-    them: `Kai's day may have been heavy, and scrolling might be how they wind down. They could still want you next to them.` }
+    them: `Dani might just be a person who feels a lot, including love so overwhelming their body couldn't take it without feeling like a heart attack. It may have been building for a while, and saying it felt risky.` }
 ];
 
 const PARTNERS_MORE = [
@@ -153,12 +147,6 @@ const PARTNERS_MORE = [
       ['a', `I tell Eli to say what they're thinking now, I can't wait.`, `Waiting without knowing is hardest, so I try to end it.`],
       ['q', `I ask when they think they'll be ready to talk.`, `Waiting without an answer, and trusting it isn't a goodbye.`] ],
     them: `Eli might need to work things out alone first. They could be finding words that won't hurt you.` },
-  { n: 'Jo', q: `You've been seeing Jo for a few months. Jo loves spending time with you, but has never said what you are.`,
-    o: [
-      ['s', `I decide I'm someone Jo keeps around until something better comes along.`, `"I'm not someone people choose."`],
-      ['a', `I tell Jo to make up their mind, I'm not waiting forever.`, `Not knowing where I stand feels unsafe, so I push.`],
-      ['q', `I ask Jo what we are, and tell them what I'm hoping for.`, `Saying what you want before knowing if they want it too.`] ],
-    them: `Jo might love being with you and find a label feels big. They may want to know it's been weighing on you.` },
   { n: 'Mae', q: `Mae keeps encouraging you to build your own world. They've stopped filling every day with you, and check in less.`,
     o: [
       ['s', `I go along with it and decide Mae needs me less.`, `"If they wanted me around, they'd make the time."`],
@@ -171,18 +159,6 @@ const PARTNERS_MORE = [
       ['a', `I tell Dev these things matter and that's just how I am.`, `A joke about my habit feels like a verdict on me.`],
       ['q', `I tell Dev I do these to show up well for them, and ask what would feel nice for them.`, `Telling apart what I need from the routine I built around it.`] ],
     them: `Dev might love that you care. A routine that can't bend could start to feel like a test they might fail.` },
-  { n: 'Taj', q: `You wanted to talk through your day with Taj. Instead Taj pulls you into a long hug and puts on your favourite music.`,
-    o: [
-      ['s', `I go along with it and decide Taj doesn't want to hear about my day.`, `"They'd rather skip the talking than hear me."`],
-      ['a', `I tell Taj that's not what I asked for.`, `I needed one kind of closeness and got another.`],
-      ['q', `I ask what the hug was about, and say I'd still love to talk.`, `Closeness comes in more than one shape, and I can say which I'm missing.`] ],
-    them: `For Taj, a hug and your favourite music might be what closeness feels like. They may be offering the closest thing they know.` },
-  { n: 'Sol', q: `You have a surprise in mind for Sol's birthday, but Sol has never said they like surprises.`,
-    o: [
-      ['s', `I keep the idea to myself and decide Sol wouldn't want it.`, `"If they wanted it, they'd have said."`],
-      ['a', `I tell Sol they never say what they want, how am I supposed to know?`, `Wanting to give and not knowing how comes out as a complaint.`],
-      ['q', `I ask what a good birthday looks like for them, and maybe add one small surprise.`, `Offering love without a green light, and being fine if it lands softly.`] ],
-    them: `Sol might not say what they want because they've learned not to expect it. Or they may truly prefer quiet. Asking would tell you.` },
   { n: 'Remy', q: `Remy keeps asking what you were like as a kid, what you really think. Then: "You might feel strange being looked at this closely. I don't think many people have."`,
     o: [
       ['s', `I decide Remy is looking for what's wrong with me.`, `"If they look closely enough, they'll find the problem."`],
@@ -233,13 +209,7 @@ const FRIENDS = [
       ['s', `I nod, and decide Pia thinks I can't cope on my own.`, `"I'm a problem to fix, not a person to listen to."`],
       ['a', `I tell Pia I didn't ask for advice.`, `I wanted to be held and got a to-do list.`],
       ['q', `I tell Pia I mostly wanted to vent first, and ask if we can do the plan after.`, `Asking for what you need while it's still raw.`] ],
-    them: `To Pia, caring might mean helping. Watching you struggle without fixing it could feel unbearable.` },
-  { n: 'Wen', q: `Wen says, "We should hang out soon!" Six months go by.`,
-    o: [
-      ['s', `I decide Wen never meant it.`, `"I'm not worth making a plan for."`],
-      ['a', `I tell Wen people who say "soon" and don't mean it are annoying.`, `Hopeful, then let down. It's easier to be irritated than sad.`],
-      ['q', `I ask Wen if either of two dates works.`, `Turning "soon" into a real day, fine if it doesn't land.`] ],
-    them: `Wen might have meant it every time. With no date picked, it gets more awkward to bring up.` }
+    them: `To Pia, caring might mean helping. Watching you struggle without fixing it could feel unbearable.` }
 ];
 
 const SUMMARY = { s: 'Went quiet and built a story', a: 'Said it hot', q: 'Asked' };
