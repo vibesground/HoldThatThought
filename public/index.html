@@ -81,9 +81,9 @@
   </section>
 
   <section id="between" class="card hidden">
-    <p class="quote">That was partners and lovers.</p>
-    <p class="sub">Friendships get misread too, and just as quietly. Four more moments, if you'd like them.</p>
-    <button class="btn" id="moreFriends">Keep going: friends</button>
+    <p class="quote" id="betweenQuote">That was a first round.</p>
+    <p class="sub" id="betweenSub">More moments, all different, if you'd like them.</p>
+    <button class="btn" id="moreMoments">Keep going</button>
     <button class="btn alt" id="finishNow">See how it went</button>
   </section>
 
@@ -93,7 +93,7 @@
     <div class="tally" id="tally"></div>
     <p class="sub">Sometimes the story turns out to be true. Asking is how you find out, and if it keeps happening, that's worth knowing too.</p>
     <p class="sub">Being seen clearly is something we can give each other, one question at a time.</p>
-    <p class="sub">Going again mixes it up, so some of the moments will be new.</p>
+    <p class="sub" id="againNote">Going again starts with moments you haven't seen yet.</p>
     <button class="btn alt" id="again">Go again</button>
   </section>
 </main>
@@ -323,17 +323,19 @@ function frame(ms) {
 requestAnimationFrame(frame);
 
 // --- flow ----------------------------------------------------------------
-const ROUNDS = ['Partners and lovers', 'Friends'];
+const ROUNDS = ['Part one', 'Part two'];
 let round = 0, deck = [], idx = 0, picked = null, counts = { s: 0, a: 0, q: 0 };
-const PER_ROUND = [8, 4];
+const ALL = PARTNERS_FIRST.concat(PARTNERS_MORE, FRIENDS);
 const seen = new Set();
-function buildDeck(r) {
-  const pool = r === 0 ? PARTNERS_FIRST.concat(PARTNERS_MORE) : FRIENDS;
-  const fresh = shuffle(pool.filter((m) => !seen.has(m.n)));
-  const old = shuffle(pool.filter((m) => seen.has(m.n)));
-  return fresh.concat(old).slice(0, PER_ROUND[r]);
+let order = [];
+function buildOrder() {
+  const fresh = shuffle(ALL.filter((m) => !seen.has(m.n)));
+  const old = shuffle(ALL.filter((m) => seen.has(m.n)));
+  order = fresh.concat(old);
 }
-function start() { round = 0; counts = { s: 0, a: 0, q: 0 }; beginRound(); }
+const half = () => Math.ceil(ALL.length / 2);
+function buildDeck(r) { return r === 0 ? order.slice(0, half()) : order.slice(half()); }
+function start() { round = 0; counts = { s: 0, a: 0, q: 0 }; buildOrder(); beginRound(); }
 function beginRound() { deck = buildDeck(round); idx = 0; show('quiz'); render(); }
 function render() {
   const m = deck[idx];
@@ -378,6 +380,7 @@ function submit() {
 }
 function results() {
   neutral('Someone you love');
+  $('againNote').textContent = seen.size < ALL.length ? "Going again starts with moments you haven't seen yet." : "You've seen every moment. Going again shuffles them into a new order.";
   const total = counts.s + counts.a + counts.q || 1;
   const t = $('tally'); t.textContent = '';
   ['q', 's', 'a'].forEach((k) => {
@@ -393,12 +396,16 @@ function results() {
 }
 function afterRound() {
   neutral('Someone you love');
-  if (round === 0) show('between'); else results();
+  if (round === 0) {
+    $('betweenQuote').textContent = `That was ${deck.length} moments.`;
+    $('betweenSub').textContent = `${order.length - deck.length} more, all different, if you'd like them.`;
+    show('between');
+  } else results();
 }
 $('begin').addEventListener('click', start);
 $('submit').addEventListener('click', submit);
 $('next').addEventListener('click', () => { idx++; if (idx >= deck.length) afterRound(); else { render(); window.scrollTo(0, 0); } });
-$('moreFriends').addEventListener('click', () => { round = 1; beginRound(); });
+$('moreMoments').addEventListener('click', () => { round = 1; beginRound(); });
 $('finishNow').addEventListener('click', results);
 $('again').addEventListener('click', start);
 neutral('Someone you love');
