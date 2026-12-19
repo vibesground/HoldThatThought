@@ -40,6 +40,10 @@
   .box { border: 2px solid var(--plum); border-radius: 12px; padding: 10px 12px; font-size: .98rem; }
   .box b { display: block; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2px; }
   .box.you { background: var(--gold); }
+  .box.again { background: var(--lilac); }
+  .box .hint { display: block; margin-top: 6px; font-size: .9rem; opacity: .85; }
+  .replay ul { margin: 6px 0 14px; padding-left: 20px; font-weight: 700; }
+  .replay li { margin: 4px 0; }
   .box.them { background: var(--peach); }
   .hidden { display: none; }
   .tally { display: grid; gap: 10px; margin: 14px 0; }
@@ -78,6 +82,8 @@
     <div class="reveal hidden" id="reveal" aria-live="polite">
       <div class="box you"><b id="youLabel">What was going on in you</b><span id="you"></span></div>
       <div class="box them"><b id="whoLabel"></b><span id="them"></span></div>
+      <div class="box again hidden" id="againBox"><b>Look again</b><span id="laterText"></span><span class="hint">Same moment. Does it change what you'd do?</span></div>
+      <button class="btn alt hidden" id="lookAgain">Look again</button>
       <button class="btn" id="next">Next</button>
     </div>
   </section>
@@ -94,6 +100,14 @@
     <p class="sub">Here is how your moments went. None of these is who you are. Most of us do all three, depending on who it is and how tired we are.</p>
     <div class="tally" id="tally"></div>
     <p class="sub">Sometimes the story turns out to be true. Asking is how you find out, and if it keeps happening, that's worth knowing too.</p>
+    <div class="replay">
+      <p class="quote">Think of one you've replayed.</p>
+      <ul>
+        <li>What I saw</li>
+        <li>What I might not have looked at</li>
+        <li>What I could ask</li>
+      </ul>
+    </div>
     <p class="sub">Being seen clearly is something we can give each other, one question at a time.</p>
     <p class="sub" id="againNote">Going again starts with moments you haven't seen yet.</p>
     <button class="btn alt" id="again">Go again</button>
@@ -109,31 +123,36 @@ const PARTNERS_FIRST = [
       ['s', `I say nothing and decide Dara isn't proud of me out loud.`, `"If they were proud, people would know."`],
       ['a', `I tell Dara I'd like them to show they're proud of me.`, `Wanting to be seen, said as a complaint.`],
       ['q', `I ask Dara why they want every detail.`, `Letting go of the idea that love has to be visible.`] ],
-    them: `Maybe Dara wants to cook it themselves and relive the evening your way. It might be too personal to post.` },
+    them: `Maybe Dara wants to cook it themselves and relive the evening your way. It might be too personal to post.`,
+    later: `Dara has been quietly saving the recipes of everything you've cooked, in a small notebook.` },
   { n: 'Mika', q: `You'd like more physical closeness with Mika than you've been getting.`,
     o: [
       ['s', `I say nothing and start to feel Mika isn't attracted to me.`, `"Maybe I'm not wanted." Not asking feels safer.`],
       ['a', `I tell Mika they never make an effort.`, `Wanting more feels like begging, so it comes out as a complaint.`],
       ['q', `I say I miss us being close, and ask if they feel it too.`, `Saying what you want, knowing it might sting.`] ],
-    them: `Maybe Mika is running on empty, and stress has crowded out the wanting. They might be dreading this talk.` },
+    them: `Maybe Mika is running on empty, and stress has crowded out the wanting. They might be dreading this talk.`,
+    later: `Mika had been about to bring it up themselves, and kept losing their nerve.` },
   { n: 'Ari', q: `Ari tells you, kindly, that they need tonight to themselves.`,
     o: [
       ['s', `I say sure, then spend the evening sure Ari is pulling away.`, `"Needing space means needing less of me."`],
       ['a', `I tell Ari they always do this.`, `Being left out is the thing I can't stand, so I get loud.`],
       ['q', `I say okay, and ask if I can at least sit in the same room.`, `Hearing "not tonight" without taking it as a verdict.`] ],
-    them: `Ari's energy might be low, and time alone could be how they refill. They may want to come back to you with something left.` },
+    them: `Ari's energy might be low, and time alone could be how they refill. They may want to come back to you with something left.`,
+    later: `Ari spent the evening lying on the floor with music on, then texted you at ten: "I missed you the whole time."` },
   { n: 'Noor', q: `Noor wants to stop calling you "babe" and find a name that belongs only to the two of you.`,
     o: [
       ['s', `I say that sounds nice, and privately think it's a bit odd.`, `"If I don't get it, it must be strange."`],
       ['a', `I tell Noor babe is fine and the made-up names are a bit much.`, `Something new feels like pressure, so I push it away.`],
       ['q', `I say I'm not sure I get it, and ask what name they're picturing.`, `Staying curious about something you don't understand yet.`] ],
-    them: `Noor might want words only the two of you use. "Babe" could be anyone's.` },
+    them: `Noor might want words only the two of you use. "Babe" could be anyone's.`,
+    later: `Noor has been writing a list of names for weeks, and was nervous about showing it to you.` },
   { n: 'Dani', q: `Dani is moved to tears telling you how much they love you.`,
     o: [
       ['s', `God, being with them is always a little sad. Why can't they love me while being happy? Why must they need to cry?`, `Their big feeling feels like it's mine to carry.`],
       ['a', `I tell Dani they're being a lot and to take a breath.`, `Big feeling makes me want to leave the room.`],
       ['q', `I say "I'm not sure what to say, but I'm moved by how much you feel." and ask if they want me to stay.`, `Letting two feelings sit together.`] ],
-    them: `Dani might just be a person who feels a lot, including love so overwhelming their body couldn't take it without feeling like a heart attack. It may have been building for a while, and saying it felt risky.` }
+    them: `Dani might just be a person who feels a lot, including love so overwhelming their body couldn't take it without feeling like a heart attack. It may have been building for a while, and saying it felt risky.`,
+    later: `Dani had practised for days how to say it, and cried anyway halfway through.` }
 ];
 
 const PARTNERS_MORE = [
@@ -142,49 +161,57 @@ const PARTNERS_MORE = [
       ['s', `I decide I'm too much and start asking for less.`, `"If my needs are a burden, I'll make them smaller."`],
       ['a', `I tell Soo that wanting closeness first is normal and the problem is theirs.`, `Being called rigid stings, so I hit back first.`],
       ['q', `I ask Soo what feels like the rule part, and what would make it easier.`, `Hearing how my need feels from their side.`] ],
-    them: `For Soo, closeness might come through touch first. A talk beforehand could feel like an exam. They may be afraid of getting it wrong.` },
+    them: `For Soo, closeness might come through touch first. A talk beforehand could feel like an exam. They may be afraid of getting it wrong.`,
+    later: `Soo once told a friend they felt ashamed about not being good at talking first, and never told you.` },
   { n: 'Eli', q: `After a hard talk, Eli says, "I need some time to think." They don't say about what.`,
     o: [
       ['s', `I decide Eli is working out how to leave.`, `"When people need to think, it's about whether to stay."`],
       ['a', `I tell Eli to say what they're thinking now, I can't wait.`, `Waiting without knowing is hardest, so I try to end it.`],
       ['q', `I ask when they think they'll be ready to talk.`, `Waiting without an answer, and trusting it isn't a goodbye.`] ],
-    them: `Eli might need to work things out alone first. They could be finding words that won't hurt you.` },
+    them: `Eli might need to work things out alone first. They could be finding words that won't hurt you.`,
+    later: `Eli came back the next morning with a page of notes. The first line said, "I don't want to lose us."` },
   { n: 'Mae', q: `Mae keeps encouraging you to build your own world. They've stopped filling every day with you, and check in less.`,
     o: [
       ['s', `I go along with it and decide Mae needs me less.`, `"If they wanted me around, they'd make the time."`],
       ['a', `I tell Mae a partner should show up, not push me out.`, `Feeling alone turns into feeling pushed away.`],
       ['q', `I tell Mae I've been feeling a bit alone, and ask what they hope I'll build.`, `Saying "I feel alone" without making it a charge.`] ],
-    them: `Mae might see you as a whole person with your own life, and stepping back as trust. They may not realise it feels like being left.` },
+    them: `Mae might see you as a whole person with your own life, and stepping back as trust. They may not realise it feels like being left.`,
+    later: `Mae has been missing you more than they let on, and didn't want you to feel responsible for it.` },
   { n: 'Dev', q: `You have your ways: brushing your teeth before a kiss, a set day for certain things. Dev jokes it feels like a rulebook.`,
     o: [
       ['s', `I stop joking back and decide Dev finds me a bit much.`, `"If my habits bother them, so does the rest of me."`],
       ['a', `I tell Dev these things matter and that's just how I am.`, `A joke about my habit feels like a verdict on me.`],
       ['q', `I tell Dev I do these to show up well for them, and ask what would feel nice for them.`, `Telling apart what I need from the routine I built around it.`] ],
-    them: `Dev might love that you care. A routine that can't bend could start to feel like a test they might fail.` },
+    them: `Dev might love that you care. A routine that can't bend could start to feel like a test they might fail.`,
+    later: `Dev meant the joke as a way of saying they love how much you care, and it came out wrong.` },
   { n: 'Remy', q: `Remy keeps asking what you were like as a kid, what you really think. Then: "You might feel strange being looked at this closely. I don't think many people have."`,
     o: [
       ['s', `I decide Remy is looking for what's wrong with me.`, `"If they look closely enough, they'll find the problem."`],
       ['a', `I tell Remy to stop interrogating me.`, `Being looked at this closely feels like a test, so I close the door.`],
       ['q', `I say it does feel weird, and ask what Remy sees.`, `Staying in the room while it still feels strange to be seen.`] ],
-    them: `Remy might not be collecting anything. The questions could be making room for all of you.` },
+    them: `Remy might not be collecting anything. The questions could be making room for all of you.`,
+    later: `Remy has never asked anyone these questions before. They were nervous the whole time.` },
   { n: 'Cass', q: `For a few weeks there's been a hollow feeling whenever you're with Cass. Cass hasn't done anything. It just feels like something is missing.`,
     o: [
       ['s', `I decide Cass must not be the right person.`, `"If this were right, it wouldn't feel empty."`],
       ['a', `I tell Cass something is missing between us, and I think it's them.`, `A feeling with no name needs somewhere to land.`],
       ['q', `I tell Cass I've been feeling empty lately, and ask if we can figure out when it started.`, `Not handing the feeling to the nearest person, or ruling them out either.`] ],
-    them: `Cass may not have changed at all. They'd likely rather hear "I feel empty and don't know why" than have you quietly blame them.` },
+    them: `Cass may not have changed at all. They'd likely rather hear "I feel empty and don't know why" than have you quietly blame them.`,
+    later: `The hollow feeling started the week you stopped making time for the things that are only yours.` },
   { n: 'Ola', q: `You snap at Ola over something small. Ola goes quiet and says, "That felt really sharp." You feel a hot flash of shame.`,
     o: [
       ['s', `I decide Ola is making me feel like a bad person.`, `"If it feels bad, they must have done something bad."`],
       ['a', `I tell Ola they're too sensitive.`, `Seeing myself the way they just did is unbearable, so I turn it on them.`],
       ['q', `I say I didn't like how I sounded either, and ask what it was like on their side.`, `Looking at it without needing them to make it okay.`] ],
-    them: `Ola might just be saying what landed, not judging you. Feeling bad isn't proof that Ola did something bad. It could be you seeing yourself, which is yours to hold, and it doesn't make you a bad person.` },
+    them: `Ola might just be saying what landed, not judging you. Feeling bad isn't proof that Ola did something bad. It could be you seeing yourself, which is yours to hold, and it doesn't make you a bad person.`,
+    later: `You'd been tense all week, and Ola had been walking carefully around it.` },
   { n: 'Nia', q: `For the third time this week, you ask Nia if they're sure about you. Nia goes quiet, then says, "I told you yesterday."`,
     o: [
       ['s', `I decide Nia is tired of me.`, `My need for reassurance is wearing them out.`],
       ['a', `I tell Nia that if they were sure, it wouldn't annoy them.`, `Needing proof feels shameful, so I make it their problem.`],
       ['q', `I say I ask because I wobble, not because I doubt them, and ask what would help.`, `Saying out loud that the doubt is mine.`] ],
-    them: `Nia might hear "are you sure?" as "I don't believe you" and feel like they keep failing. It may not be tiredness of you at all.` }
+    them: `Nia might hear "are you sure?" as "I don't believe you" and feel like they keep failing. It may not be tiredness of you at all.`,
+    later: `Nia has been quietly afraid that one day they'll give the wrong answer.` }
 ];
 
 const FRIENDS = [
@@ -193,31 +220,36 @@ const FRIENDS = [
       ['s', `I turn it over and start to feel Jun doesn't care.`, `"I'm their backup plan."`],
       ['a', `I tell Jun this keeps happening and it isn't okay.`, `My time matters, and I'm tired of wondering if it matters to them.`],
       ['q', `I ask Jun what's been going on lately.`, `Caring more about the answer than being right.`] ],
-    them: `Jun might have looked forward to dinner all week and run out of energy. Cancelling could feel worse to them than to you.` },
+    them: `Jun might have looked forward to dinner all week and run out of energy. Cancelling could feel worse to them than to you.`,
+    later: `Jun had been up since five covering for a colleague, and cancelled everything that evening.` },
   { n: 'Lena', q: `You tell Lena you got the job. She replies "congrats!!" and nothing else.`,
     o: [
       ['s', `I wonder if Lena is jealous, and wish I hadn't shared.`, `"Good news makes people pull away."`],
       ['a', `I tell Lena I expected more than a one-liner.`, `I wanted my good news to be met.`],
       ['q', `I ask Lena if she wants to celebrate properly this week.`, `Asking for what you wanted after getting less.`] ],
-    them: `Big news might make Lena shy, or she's busy. "Congrats!!" could be the fastest way to say she's thrilled.` },
+    them: `Big news might make Lena shy, or she's busy. "Congrats!!" could be the fastest way to say she's thrilled.`,
+    later: `Lena read your message three times, and typed five different replies.` },
   { n: 'Hana', q: `Hana had a baby, and since then you hear from her about once a month.`,
     o: [
       ['s', `I stop reaching out and decide Hana has moved on.`, `"I don't fit into her new life."`],
       ['a', `I tell Hana she's become a stranger since the baby.`, `Missing someone turns into blaming them.`],
       ['q', `I ask Hana what kind of catching up works for her now.`, `Letting go of the old shape of the friendship.`] ],
-    them: `Hana's days might come in small pieces. She could think of you often and not find the hour to write.` },
+    them: `Hana's days might come in small pieces. She could think of you often and not find the hour to write.`,
+    later: `Hana has had a draft message to you sitting in her phone for two weeks.` },
   { n: 'Idris', q: `You told Idris something private. He told his partner.`,
     o: [
       ['s', `I say nothing and decide I can't tell Idris anything again.`, `"I shouldn't have said it. I always overshare."`],
       ['a', `I tell Idris he broke my trust.`, `Feeling exposed is unsafe, and anger feels like armour.`],
       ['q', `I tell Idris I wanted that kept between us, and ask how he sees sharing with his partner.`, `Saying out loud a rule you assumed was obvious.`] ],
-    them: `Idris might treat his partner as part of his own life, and not have realised it was private. If he did know, that's worth saying too.` },
+    them: `Idris might treat his partner as part of his own life, and not have realised it was private. If he did know, that's worth saying too.`,
+    later: `Idris told his partner because he felt close to you, and you'd never said it was private.` },
   { n: 'Pia', q: `You wanted to vent. Pia answered with a five-step plan.`,
     o: [
       ['s', `I nod, and decide Pia thinks I can't cope on my own.`, `"I'm a problem to fix, not a person to listen to."`],
       ['a', `I tell Pia I didn't ask for advice.`, `I wanted to be held and got a to-do list.`],
       ['q', `I tell Pia I mostly wanted to vent first, and ask if we can do the plan after.`, `Asking for what you need while it's still raw.`] ],
-    them: `To Pia, caring might mean helping. Watching you struggle without fixing it could feel unbearable.` }
+    them: `To Pia, caring might mean helping. Watching you struggle without fixing it could feel unbearable.`,
+    later: `Pia once got stuck in a problem nobody helped her with, and promised herself she'd always help.` }
 ];
 
 const SUMMARY = { s: 'Went quiet and built a story', a: 'Said it hot', q: 'Asked' };
@@ -240,10 +272,10 @@ const rnd = (a, b) => a + Math.random() * (b - a);
 const stars = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), r: rnd(.4, 1.5), p: rnd(0, 6.28) }));
 const PAL = { you: ['#ffe3b0', '#ff7aa8', '#6b2a7a'], them: ['#e7dcff', '#9b86ff', '#3a2b8f'] };
 const names = { you: 'You', them: 'Someone you love' };
-const tgt = { gap: 3.1, weave: 0, crackYou: 0, crackThem: 0 };
-const cur = { gap: 3.1, weave: 0, crackYou: 0, crackThem: 0 };
-function setScene(o) { Object.assign(tgt, { gap: 3.1, weave: 0, crackYou: 0, crackThem: 0 }, o); if (reduce) Object.assign(cur, tgt); }
-function neutral(name) { names.them = name; setScene({}); Object.assign(cur, tgt); }
+const tgt = { gap: 3.1, weave: 0, crackYou: 0, crackThem: 0, focus: 1 };
+const cur = { gap: 3.1, weave: 0, crackYou: 0, crackThem: 0, focus: 1 };
+function setScene(o) { Object.assign(tgt, { gap: 3.1, weave: 0, crackYou: 0, crackThem: 0, focus: 1 }, o); if (reduce) Object.assign(cur, tgt); }
+function neutral(name, focus = 1) { names.them = name; setScene({ focus }); Object.assign(cur, tgt); }
 function applyOutcome(type) {
   if (type === 'q') setScene({ gap: 2.45, weave: 1 });
   else if (type === 's') setScene({ gap: 4.1, crackYou: 1 });
@@ -311,7 +343,7 @@ function braid(xa, xb, cy, R, amt, t) {
 }
 function frame(ms) {
   const t = reduce ? 0 : ms / 1000;
-  ['gap', 'weave', 'crackYou', 'crackThem'].forEach((k) => { cur[k] += (tgt[k] - cur[k]) * (reduce ? 1 : .035); });
+  ['gap', 'weave', 'crackYou', 'crackThem', 'focus'].forEach((k) => { cur[k] += (tgt[k] - cur[k]) * (reduce ? 1 : .035); });
   const g = c.createLinearGradient(0, 0, 0, SH); g.addColorStop(0, '#1a0b2e'); g.addColorStop(1, '#3b1747'); c.fillStyle = g; c.fillRect(0, 0, SW, SH);
   stars.forEach((s) => { c.fillStyle = `rgba(255,255,255,${.35 + .45 * Math.sin(t * 1.2 + s.p)})`; c.beginPath(); c.arc(s.x * SW, s.y * SH, s.r, 0, 6.3); c.fill(); });
   const R = Math.min(SW * .15, SH * .27), cy = SH * .47;
@@ -319,7 +351,22 @@ function frame(ms) {
   const bobA = Math.sin(t * .7) * 4, bobB = Math.sin(t * .6 + 1) * 4;
   braid(SW / 2 - half, SW / 2 + half, cy, R, cur.weave, t);
   universe(SW / 2 - half, cy + bobA, R, PAL.you, 3, cur.crackYou, names.you, t);
+  c.save(); c.globalAlpha = .2 + .8 * cur.focus;
   universe(SW / 2 + half, cy + bobB, R, PAL.them, 11, cur.crackThem, names.them, t);
+  c.restore();
+  if (cur.focus < .98) {
+    const hz = c.createRadialGradient(SW / 2 + half, cy, R * .3, SW / 2 + half, cy, R * 2.3);
+    hz.addColorStop(0, `rgba(26,11,46,${.55 * (1 - cur.focus)})`); hz.addColorStop(1, 'rgba(26,11,46,0)');
+    c.fillStyle = hz; disc(SW / 2 + half, cy, R * 2.3); c.fill();
+  }
+  // the frame: tight around you at first, widening to take them in
+  const youX = SW / 2 - half, narrow = Math.min(SW - 24, R * 3.4), wide = SW - 24;
+  const fw = narrow + (wide - narrow) * cur.focus, fx = youX + (SW / 2 - youX) * cur.focus;
+  const fh = SH - 24, x0 = Math.max(12, fx - fw / 2), x1 = Math.min(SW - 12, fx + fw / 2), y0 = 12, y1 = 12 + fh, L = 16;
+  c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 2.4; c.lineCap = 'round';
+  [[x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1]].forEach(([px, py, dx, dy]) => {
+    c.beginPath(); c.moveTo(px + dx * L, py); c.lineTo(px, py); c.lineTo(px, py + dy * L); c.stroke();
+  });
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
@@ -343,7 +390,8 @@ function render() {
   const m = deck[idx];
   seen.add(m.n);
   picked = null;
-  neutral(m.n);
+  neutral(m.n, 0);
+  $('againBox').classList.add('hidden'); $('lookAgain').classList.add('hidden');
   $('step').textContent = `${ROUNDS[round]} \u00b7 ${idx + 1} of ${deck.length}`;
   $('fill').style.width = (idx / deck.length * 100) + '%';
   $('q').textContent = m.q;
@@ -376,6 +424,7 @@ function submit() {
   $('whoLabel').textContent = `One way it could be inside ${m.n}'s universe`;
   $('them').textContent = m.them;
   $('reveal').classList.remove('hidden');
+  if (m.later) { $('laterText').textContent = `Say you later found out: ${m.later}`; $('lookAgain').classList.remove('hidden'); }
   applyOutcome(type);
   $('next').focus({ preventScroll: true });
   $('reveal').scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
@@ -404,6 +453,7 @@ function afterRound() {
     show('between');
   } else results();
 }
+$('lookAgain').addEventListener('click', () => { $('againBox').classList.remove('hidden'); $('lookAgain').classList.add('hidden'); $('againBox').scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); });
 $('begin').addEventListener('click', start);
 $('submit').addEventListener('click', submit);
 $('next').addEventListener('click', () => { idx++; if (idx >= deck.length) afterRound(); else { render(); window.scrollTo(0, 0); } });
