@@ -93,7 +93,8 @@
     <div class="tally" id="tally"></div>
     <p class="sub">Sometimes the story turns out to be true. Asking is how you find out, and if it keeps happening, that's worth knowing too.</p>
     <p class="sub">Being seen clearly is something we can give each other, one question at a time.</p>
-    <button class="btn alt" id="again">Go again</button>
+    <p class="sub">Going again gives you a different set of moments, so there are new ones waiting.</p>
+    <button class="btn alt" id="again">Go again with new moments</button>
   </section>
 </main>
 
@@ -355,11 +356,18 @@ requestAnimationFrame(frame);
 const ROUNDS = ['Partners and lovers', 'Friends'];
 let round = 0, deck = [], idx = 0, picked = null, counts = { s: 0, a: 0, q: 0 };
 const PER_ROUND = [8, 4];
-function buildDeck(r) { return shuffle(r === 0 ? PARTNERS_FIRST.concat(PARTNERS_MORE) : FRIENDS).slice(0, PER_ROUND[r]); }
+const seen = new Set();
+function buildDeck(r) {
+  const pool = r === 0 ? PARTNERS_FIRST.concat(PARTNERS_MORE) : FRIENDS;
+  const fresh = shuffle(pool.filter((m) => !seen.has(m.n)));
+  const old = shuffle(pool.filter((m) => seen.has(m.n)));
+  return fresh.concat(old).slice(0, PER_ROUND[r]);
+}
 function start() { round = 0; counts = { s: 0, a: 0, q: 0 }; beginRound(); }
 function beginRound() { deck = buildDeck(round); idx = 0; show('quiz'); render(); }
 function render() {
   const m = deck[idx];
+  seen.add(m.n);
   picked = null;
   neutral(m.n);
   $('step').textContent = `${ROUNDS[round]} \u00b7 ${idx + 1} of ${deck.length}`;
